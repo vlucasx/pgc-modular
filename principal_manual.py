@@ -12,8 +12,10 @@ limiar = 1
 max_rodadas = 100
 printar = True
 
-# saida=treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, printar)
+saida=treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, printar)
+
 # entrada, pesos, bias, limiar, printar
-executa_rede([7], [0.3], -0.8999999999999999, 1, True)
+executa_rede([7], [0.3], -0.9, 1, False)
+
 # entrada, pesos, bias, limiar, target, printar
-validar([1,1], [0.4,0.4],  0.4, 1, 1, printar)
+validar([1,1], [0.4,0.4],  0.4, 1, 1, False)
