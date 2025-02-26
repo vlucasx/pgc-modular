@@ -1,4 +1,4 @@
-from funcoes_gerais.funções import *
+from funcoes_gerais.funcoes import *
 
 def treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, printar):
 

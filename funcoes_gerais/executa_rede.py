@@ -1,4 +1,4 @@
-from funcoes_gerais.funções import *
+from funcoes_gerais.funcoes import *
 
 def executa_rede(entrada, pesos, bias, limiar, printar):
     net = net_fun(entrada, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
