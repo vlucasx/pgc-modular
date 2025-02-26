@@ -1,0 +1,44 @@
+import numpy as np
+
+def net_fun(entradas, pesos, bias):
+    # net = X1W1+X2W2+...+XnWn + b
+    resultado = np.sum(np.array(entradas) * np.array(pesos)) + bias
+    return resultado
+
+def bias_fun(bias, tx, erro):
+    # b = b + tx * erro
+    bias = bias + tx * erro
+    return bias
+
+def pesos_fun(pesos, tx, erro, entradas):
+    # Wn = Wn + tx * erro * Xn
+    pesos = (np.array(entradas) * tx * erro) + np.array(pesos)
+    return pesos
+
+def funcao_fun(net,limiar):
+    # f(net) = output (0 ou 1)
+    if net >= limiar:
+        output = 1
+    else:
+        output = 0
+    return output
+
+def erro_fun(target, output):
+    # erro = target - output (0 ou 1 ou -1)
+    erro = target - output
+    return erro
+
+def pontos_corte_fun(limiar, bias, pesos):
+    # ponto de corte em Xn = (limiar - b)/Wn = (1-b)/Wn
+    pontos_de_corte = (limiar - bias) / np.array(pesos)
+    return pontos_de_corte
+
+def exemplo():
+    print(net_fun([2,3],[4,5],5))
+    print(bias_fun(1.5,0.1,-1))
+    print(pesos_fun([1,2,3], 0.1, 1, [0,0,1]))
+    print(funcao_fun(0.4,1))
+    print(erro_fun(0,1))
+    print(pontos_corte_fun(1,0.3,[1,2,3]))
+
+# exemplo()
