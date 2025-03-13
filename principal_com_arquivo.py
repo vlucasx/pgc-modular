@@ -4,24 +4,40 @@ from manipula_arquivos.csv_para_df_para_csv import *
 from manipula_arquivos.df_para_vetor_para_df import *
 from resultados.conta_erros import *
 from gera_relatorios.resultado_treinamento import *
+from resultados.calcular_metricas import *
+from manipula_arquivos.separa_dados_treino_e_validacao import *
 
+# carrega arquivo
 df = csv_df('arquivos/teste_aleatorio.csv', False)
 
-
 # parâmetros
-lista_entradas = df_para_vetor_de_vetores(df[['x', 'y']], False)
+lista_entradas = df_para_vetor_de_vetores(df[['x']], False)
 targets = df_para_vetor(df[['saida']],False)
-pesos = [0,0]
+pesos = [1]
 bias = 1
 tx = 0.1
 limiar = 1
-max_rodadas = 100
+max_rodadas = 300
+porcentagem_validacao = 50
 printar = False
 
+# separa dados em treinamento e validação:
+lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao = separa_dados_treino_e_validacao(lista_entradas, targets, porcentagem_validacao)
+
+# ==========================
+
+print("lista_entradas_treinamento:",lista_entradas_treinamento)
+print("targets_treinamento:", targets_treinamento)
+print("lista_entradas_validacao:", lista_entradas_validacao)
+print("targets_validacao:", targets_validacao)
+
+
+# treinamento:
 pesos_finais, bias_final,rodadas=treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, False)
-erros_treino = conta_erros(lista_entradas, pesos_finais,  bias_final, 1, targets, False)
-tx_acerto_treino = taxa_acerto(lista_entradas, erros_treino)
-gerar_relatorio(pesos_finais, bias_final, rodadas, erros_treino, tx_acerto_treino, 'saida_validacao')
+# cálculo de métricas e validação:
+erros_treino, tx_acerto_treino, erros_validacao, tx_acerto_validacao=calcular_metricas(lista_entradas,lista_entradas_validacao,pesos_finais,bias_final,limiar,targets,targets_validacao,printar)
+# gerar relatório:
+gerar_relatorio(pesos_finais, bias_final, rodadas, erros_treino, tx_acerto_treino, erros_validacao, tx_acerto_validacao)
 
 # reorganizar o código nesse arquivo tentando deixar mais limpo
 # talvez tentar chegar em 1 arquivo com UM comando para treinar uma rede com arquivos, 
