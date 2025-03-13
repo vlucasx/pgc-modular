@@ -6,7 +6,7 @@
 # erros totais
 # porcentagem de erros
 
-def gerar_relatorio(pesos_finais, bias_final, rodadas, erros_treino, taxa_acerto_treino, saida_validacao):
+def gerar_relatorio(pesos_finais, bias_final, rodadas, erros_treino, taxa_acerto_treino, erros_validacao, tx_acerto_validacao):
 
 
     relatorio = 'Treinamento\n'
@@ -16,6 +16,11 @@ def gerar_relatorio(pesos_finais, bias_final, rodadas, erros_treino, taxa_acerto
     relatorio = relatorio+'\n'
     relatorio = relatorio+'erros treino:'+str(erros_treino)+'\n'
     relatorio = relatorio+'taxa de acerto treino:'+str(taxa_acerto_treino)+'%\n'
+    relatorio = relatorio+'\n'
+    relatorio = relatorio+'Validação\n'
+    relatorio = relatorio+'erros validação:'+str(erros_validacao)+'%\n'
+    relatorio = relatorio+'taxa de acerto validação:'+str(tx_acerto_validacao)+'%\n'
+
 
     print(relatorio)
 
