@@ -14,13 +14,13 @@ bias = 0
 tx = 0.1
 limiar = 1
 max_rodadas = 100
-porcentagem_validacao = 95
+porcentagem_validacao = 20
 printar = True
 
 # separa dados em treinamento e validação:
 lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao = separa_dados_treino_e_validacao(lista_entradas, targets, porcentagem_validacao)
 # treinamento:
-pesos_finais, bias_final,rodadas=treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, False)
+pesos_finais, bias_final,rodadas=treinar(lista_entradas_treinamento, targets_treinamento, pesos, bias, tx, limiar, max_rodadas, False)
 # cálculo de métricas e validação:
 erros_treino, tx_acerto_treino, erros_validacao, tx_acerto_validacao=calcular_metricas(lista_entradas,lista_entradas_validacao,pesos_finais,bias_final,limiar,targets,targets_validacao,printar)
 # gerar relatório:
