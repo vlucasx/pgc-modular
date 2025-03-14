@@ -1,6 +1,6 @@
 from funcoes_gerais.executa_rede import *
 from gera_relatorios.resultado_treinamento import *
-def conta_erros(lista_entradas, pesos, bias, limiar, targets, printar):
+def conta_erros(lista_entradas, targets, pesos, bias, limiar, printar):
     erros = 0
     i=0
     for entrada in lista_entradas:
