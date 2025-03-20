@@ -23,7 +23,6 @@ salva_arquivo("relatorio_treino_e_validacao.txt", relatorio)
 # rever taxa de acerto do treinamento. Será que está tentando até o nº máximo de rodadas até o máximo estipulado?
 # depois dos relatórios bem gerados, gerar os arquivos de visualização:
     # curva de aprendizado (curva de erro)
-    # pontos e/ou retas que definiem as regiões de classificação do neurônio
 
 # depois finalmente avaliar o uso da função do professor (talvez no lugar do bias? do limiar?)  
     # criar um gráfico de deslocamento da posição da curva que divide as regiões de classificação do neurônio
