@@ -163,5 +163,5 @@ cython_debug/
 *.csv
 *.xlsx
 *xls
-
+*xlsx#
 *.txt
