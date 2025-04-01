@@ -15,6 +15,7 @@ def calcular_metricas(lista_entradas_treinamento, lista_entradas_validacao,  tar
         ponto_corte_em_x1 = calcula_ponto_corte_1D(limiar, bias_final, pesos_finais)
         pares = list(zip(lista_entradas_treinamento, targets_treinamento))
         plota_ponto_corte_1D(pares, ponto_corte_em_x1)
+        print("ponto de corte x1:", ponto_corte_em_x1)
 
     
     if len(pesos_finais) == 2:
@@ -24,6 +25,9 @@ def calcular_metricas(lista_entradas_treinamento, lista_entradas_validacao,  tar
         coord_ponto_corte_1 = (ponto_corte_em_x1,0)
         coord_ponto_corte_2 = (0, ponto_corte_em_x2)
         plota_reta_corte_2D(pares, coord_ponto_corte_1, coord_ponto_corte_2)
+        print("ponto de corte x1:", ponto_corte_em_x1)
+        print("ponto de corte x2:", ponto_corte_em_x2)
+
 
     if len(pesos_finais) == 3:
         tuplas = [tuple(item1 + [item2]) for item1, item2 in zip(lista_entradas_treinamento, targets_treinamento)]
