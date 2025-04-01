@@ -85,3 +85,40 @@ limiar = 1
 max_rodadas = 100
 porcentagem_validacao = 95
 printar = True
+
+
+---
+
+# Plasticidade intrínseca
+Substitui o bias como função de deslocamento
+
+## Shift deve ser limitado entre 0 e 1 (definido pela equação?)
+
+    novo_limiar = (velocidade * saida_anterior + limiar) / (velocidade + 1)
+
+Comportamento da equação:
+1. Se limiar anterior e saída anterior = 1, novo limiar continua = 1
+2. Se limiar anterior = 1 e Output anterior < 1, então novo Limiar < 1
+3. Se limiar anterior e saída anterior = 0, novo limiar = 0
+4. Se limiar anterior = 0 e saída anterior > 0, novo limiar > 0 
+
+Resumo do comportamento:
+Para limiar > 0: limiar anterior = 0 e saída anterior > 0 
+Para limiar < 1: limiar anterior = 1 e output anterior < 1
+
+
+# Dados importantes:
+SEM BIAS, entradas = 0 não altera a rede, pois os pesos não mudarão.
+bias é capaz de alterar a saída da rede mesmo com entradas = 0
+
+b = b + tx * erro
+O bias pode se alterar sempre que o erro for diferente de 0. Se erro = 0, não tem porque mudar o bias!
+
+Wn = Wn + tx * erro * Xn
+f(net) = se net >= limiar, output=0, se não, output=1 (0 ou 1)
+erro = target - output (0 ou 1 ou -1)
+
+1) Ao usar PLASTICIDADE INTRÍNSECA, iniciar a função de ativação EM 0 (com
+deslocamento S = 0)
+2) Plasticidade intrínseca substitui o bias, NÃO usar bias com ela
+3) Use dados normalizados (a verificar problemas de não usar)
