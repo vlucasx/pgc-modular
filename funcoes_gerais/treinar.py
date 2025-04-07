@@ -24,6 +24,6 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, print
         print("bias:", bias)
         print("rodadas:", rodadas)
     
-    return pesos, bias, rodadas
+    return pesos, bias, rodadas, limiar
 
 
