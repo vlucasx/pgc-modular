@@ -6,10 +6,15 @@
 # erros totais
 # porcentagem de erros
 
-def gerar_relatorio(pesos_finais, bias_final, limiar_final, rodadas, erros_treino, taxa_acerto_treino, erros_validacao, tx_acerto_validacao):
+def gerar_relatorio(pesos_finais, bias_final, limiar_final, rodadas, erros_treino, taxa_acerto_treino, erros_validacao, tx_acerto_validacao, desloc_fun):
 
+    if desloc_fun == True:
+        modo_de_treino = 'usando DESLOCAMENTO da função de ativação'
+    else:
+        modo_de_treino = 'usando BIAS'
 
-    relatorio = 'Treinamento\n'
+    relatorio = '-------------Treinamento-------------\n'
+    relatorio = relatorio+modo_de_treino+'\n'
     relatorio = relatorio+'pesos:'+str(pesos_finais)+"\n"
     relatorio = relatorio+'bias:'+str(bias_final)+'\n'
     relatorio = relatorio+'limiar final:'+str(limiar_final)+'\n'

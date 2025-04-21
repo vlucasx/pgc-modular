@@ -1,8 +1,7 @@
 from funcoes_gerais.funcoes import *
 from funcoes_gerais.plasticidade_intrinseca import *
 
-def treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, printar):
-    velocidade = 0.001
+def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_rodadas, printar, desloc_fun):
     force= False
     numIt = 4
     p=0
@@ -16,11 +15,15 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, max_rodadas, print
         for entradas in lista_entradas:
             net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
             output = funcao_fun(net, limiar)
-            limiar = calcula_novo_limiar(limiar, velocidade, output)
             erro = erro_fun(targets[i],output)
             pesos = pesos_fun(pesos,tx, erro, entradas)
-            # bias = bias_fun(bias, tx, erro)
             erros = erros + abs(erro)
+            
+            if desloc_fun == True:
+                limiar = calcula_novo_limiar(limiar, velocidade, output)
+            else:
+                bias = bias_fun(bias, tx, erro)
+
             i=i+1
             if erro != 0:
                 errou = True
