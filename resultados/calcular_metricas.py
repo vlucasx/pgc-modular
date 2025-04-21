@@ -36,6 +36,9 @@ def calcular_metricas(lista_entradas_treinamento, lista_entradas_validacao,  tar
         coord_ponto_corte_2 = (0,ponto_corte_em_x2,0) 
         coord_ponto_corte_3 = (0,0,ponto_corte_em_x3)
         plot_pontos_e_plano(tuplas, coord_ponto_corte_1, coord_ponto_corte_2, coord_ponto_corte_3)
+        print("ponto de corte x1:", ponto_corte_em_x1)
+        print("ponto de corte x2:", ponto_corte_em_x2)
+        print("ponto de corte x3:", ponto_corte_em_x3)
 
 
     return erros_treino, tx_acerto_treino, erros_validacao, tx_acerto_validacao
