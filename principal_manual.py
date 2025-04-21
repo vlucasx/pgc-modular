@@ -2,15 +2,19 @@ from manipula_arquivos.salva_arquivo import *
 from executa_neuronio.rodar_neuronio import *
 
 # parâmetros
-lista_entradas_treinamento = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[11],[11],[11],[11],[11],[11],[12],[12],[13]]
-targets_treinamento = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-lista_entradas_validacao = [[14],[16],[15],[-1],[-5]]
-targets_validacao = [1,1,1,0,0]
+lista_entradas_treinamento = [[1],[1.5],[8.2],[8.4],[8.6],[8.8],[9],[9.8],[10.1],[14],[14.2],[14.5],[15],[15.2],[15.4]]
+targets_treinamento = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+lista_entradas_validacao = [[0]]
+targets_validacao = [0]
+# lista_entradas_treinamento = [[0,0],[0,1],[1,0],[1,1]]
+# targets_treinamento = [0,0,0,1]
+# lista_entradas_validacao = [[0,1],[1,1]]
+# targets_validacao = [0,1]
 pesos = [0]
 bias = 0
-tx = 0.1
-limiar = 1
-max_rodadas = 100
+tx = 0.01
+limiar = 0
+max_rodadas = 200
 printar = True
 
 relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos, bias, tx, limiar, max_rodadas, printar)
