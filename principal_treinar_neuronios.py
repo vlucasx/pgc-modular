@@ -4,7 +4,7 @@ from executa_neuronio.rodar_neuronio import *
 from funcoes_gerais.executa_rede import *
 from perceptron_mk1.converte_imagem import *
 
-qte_entradas = 400
+qte_entradas = 784 # 28x28 = 784
 bias_inicial = 0
 limiar_inicial = 5
 pesos_iniciais = []
@@ -15,8 +15,6 @@ for i in range(qte_entradas):
 qte_neuronios = 2
 neuronios = cria_neuronios(qte_neuronios)
 neuronios = inicia_neuronios(neuronios, limiar_inicial, pesos_iniciais, bias_inicial)
-# imprime_neuronios(neuronios)
-# imprime_1_neuronio(neuronio)
 
 tx = 0.01
 velocidade = 0.001
@@ -30,19 +28,47 @@ limiar = neuronios[i]['limiar']
 pesos = neuronios[i]['pesos']   
 bias = neuronios[i]['bias']
 
-vetor_imagem = [imagem_para_array_binario("imagens/C_20x20.png")] # tem que ser um vetor de vetor (um dentro do outro)
+from pathlib import Path
 
-lista_entradas_treinamento = vetor_imagem
-targets_treinamento = [1]
-lista_entradas_validacao = vetor_imagem
-targets_validacao = [1]
-# print('tela1:', lista_entradas_treinamento)
-# print('tela_target1:', targets_treinamento)
+def listar_arquivos(pasta, limite=None):
+    arquivos = list(Path(pasta).glob('*'))
+    arquivos = [arq for arq in arquivos if arq.is_file()]
+    if limite:
+        arquivos = arquivos[:limite]
+    return arquivos
 
-relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos, bias, tx, limiar, velocidade, max_rodadas, printar, desloc_fun)
-salva_arquivo("relatorio_treino_e_validacao_"+str('C')+".txt", relatorio)
-i=i+1
+lista_numeros = []
+
+qte_exemplos = 5
+for i in range(3):
+    print('pegando', qte_exemplos," exemplos do número",i)
+    pasta = Path("C:/Users/Lucas/Desktop/MINST_DATASET_PNG/train/0")
+    exemplos_numero = listar_arquivos(pasta, limite=qte_exemplos)
+    lista_numeros.append(exemplos_numero)
+
+numeros_relat=0
+vetor_imagem = []
+targets_treinamento = []
+
+for i in range(len(lista_numeros[0])):
+    targets_treinamento.append(1)
+
+for exemplos_nros in lista_numeros:
+    for numero in exemplos_nros:
+        vetor_imagem.append(imagem_para_array_normalizado(numero))
+    
+    lista_entradas_treinamento = vetor_imagem
+    lista_entradas_validacao = vetor_imagem
+    targets_validacao = targets_treinamento
+    relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos, bias, tx, limiar, velocidade, max_rodadas, printar, desloc_fun)
+    salva_arquivo("relatorios_treino/relatorio_treino_e_validacao_"+str(numeros_relat)+".txt", relatorio)
+    numeros_relat=numeros_relat+1
+
+    vetor_imagem = []
 
 
-# output = executa_rede(entrada, pesos, bias, limiar, printar)
-# print(output)
+
+
+    
+
+
