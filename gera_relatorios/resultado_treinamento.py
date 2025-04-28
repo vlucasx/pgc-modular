@@ -13,9 +13,16 @@ def gerar_relatorio(pesos_finais, bias_final, limiar_final, rodadas, erros_trein
     else:
         modo_de_treino = 'usando BIAS'
 
+
+    pesos = ''
+    for peso in pesos_finais:
+        pesos = pesos+str(peso)+','
+
+    pesos = pesos[:-1]
+
     relatorio = '-------------Treinamento-------------\n'
     relatorio = relatorio+modo_de_treino+'\n'
-    relatorio = relatorio+'pesos:'+str(pesos_finais)+"\n"
+    relatorio = relatorio+'pesos:'+str(pesos)+"\n"
     relatorio = relatorio+'bias:'+str(bias_final)+'\n'
     relatorio = relatorio+'limiar final:'+str(limiar_final)+'\n'
     relatorio = relatorio+'rodadas:'+str(rodadas)+'\n'
