@@ -23,6 +23,11 @@ def funcao_fun(net,limiar):
         output = 0
     return output
 
+def funcao_fun_identidade(net, desloc):
+    # f(net) = output = net+desloc
+    output = net + desloc
+    return output
+
 def erro_fun(target, output):
     # erro = target - output (0 ou 1 ou -1)
     erro = target - output
