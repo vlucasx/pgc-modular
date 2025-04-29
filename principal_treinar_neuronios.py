@@ -3,7 +3,7 @@ from manipula_arquivos.salva_arquivo import *
 from executa_neuronio.rodar_neuronio import *
 from funcoes_gerais.executa_rede import *
 from perceptron_mk1.converte_imagem import *
-from perceptron_mk1.lista_arquivos import *
+from perceptron_mk1.manipula_arquivos_mk1 import *
 
 qte_entradas = 784 # 28x28 = 784
 bias_inicial = 0
