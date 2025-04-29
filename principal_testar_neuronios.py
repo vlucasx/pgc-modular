@@ -6,40 +6,40 @@ from perceptron_mk1.converte_imagem import *
 from resultados.conta_erros import *
 from perceptron_mk1.manipula_arquivos_mk1 import *
 
-printar = False
 
-# ------------------------------------
-
+qte_itens_validar = 10
 qte_exemplos = 5
-qte_itens_treinar = 10
+qte_neuronios = qte_itens_validar
 
-qte_validacao = qte_exemplos * qte_itens_treinar 
-targets_validacao = []
+erros_neuronios = []
+lista_de_lista_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_validar, qte_exemplos) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
-lista_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos)
-numero_sendo_classificado=0
-vetor_imagem = []
+for neuronio in range(qte_neuronios):
+    pesos, bias, limiar_final = extrair_parametros_arquivo("relatorios_treino/relatorio_treino_e_validacao_"+str(neuronio)+".txt") # neuronio do 0  
+    erros = 0
+    lista_do_numero = 0
 
+    for lista_exemplos_numeros in lista_de_lista_exemplos_numeros: # para cada lista de exemplos de numeros, ex: ['2'1,'2'2,'2'3]´
 
-for exemplos_nros in lista_numeros: # lista_numeros = lista de conjuntos de numeros, lista de 0s, 1s, 2s, 3s... exemplos_nros = conjuntos de numero 0, 1, 2, 3...
-    for numero in exemplos_nros: # numero = exemplos dos numeros em si: tipos de 0, tipos de 1, tipos de 2, tipos de 3...
-        vetor_imagem.append(imagem_para_array_normalizado(numero)) # cria um vetor com vários tipos de um mesmo número
+        for exemplo_numero in lista_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
+            entrada = imagem_para_array_normalizado(exemplo_numero)
+            output = executa_rede(entrada, pesos, bias, limiar_final, False)
 
-    pesos, bias, limiar_final = extrair_parametros_arquivo("relatorios_treino/relatorio_treino_e_validacao_"+str(numero_sendo_classificado)+".txt") # neuronio do 0
-    # Exibir resultados
-    print("Pesos:", pesos)
-    print("Bias:", bias)
-    print("Limiar Final:", limiar_final)    
-    lista_entradas_treinamento = vetor_imagem
-    lista_entradas_validacao = vetor_imagem
+            if neuronio == lista_do_numero:
+                target = 1
+            else:
+                target = 0
+
+            erro = target - output
+            if erro != 0:
+                erros = erros+1
+        
     
-    # erros validação:
-    erros_validacao = conta_erros(lista_entradas_validacao, targets_validacao, pesos, bias, limiar_final, printar)
-    tx_acerto_validacao = taxa_acerto(lista_entradas_validacao, erros_validacao)
-    numero_sendo_classificado = numero_sendo_classificado+1
-    vetor_imagem = []
+        lista_do_numero = lista_do_numero+1
+
+    erros_neuronios.append('erros do neuronio '+str(neuronio)+':'+str(erros))
+    erros = 0
 
 
-
-# output = executa_rede(vetor_imagem, pesos, bias, limiar, printar)
-# print(output)
+for i in erros_neuronios:
+    print(i)
