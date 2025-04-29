@@ -9,7 +9,7 @@
 def gerar_relatorio(pesos_finais, bias_final, limiar_final, rodadas, erros_treino, taxa_acerto_treino, erros_validacao, tx_acerto_validacao, desloc_fun):
 
     if desloc_fun == True:
-        modo_de_treino = 'usando DESLOCAMENTO da função de ativação'
+        modo_de_treino = 'usando DESLOCAMENTO da funcao de ativacao'
     else:
         modo_de_treino = 'usando BIAS'
 
@@ -30,9 +30,9 @@ def gerar_relatorio(pesos_finais, bias_final, limiar_final, rodadas, erros_trein
     relatorio = relatorio+'erros treino:'+str(erros_treino)+'\n'
     relatorio = relatorio+'taxa de acerto treino:'+str(taxa_acerto_treino)+'%\n'
     relatorio = relatorio+'\n'
-    relatorio = relatorio+'Validação\n'
-    relatorio = relatorio+'erros validação:'+str(erros_validacao)+'%\n'
-    relatorio = relatorio+'taxa de acerto validação:'+str(tx_acerto_validacao)+'%\n'
+    relatorio = relatorio+'Validacao\n'
+    relatorio = relatorio+'erros validacao:'+str(erros_validacao)+'%\n'
+    relatorio = relatorio+'taxa de acerto validacao:'+str(tx_acerto_validacao)+'%\n'
 
 
     print(relatorio)
