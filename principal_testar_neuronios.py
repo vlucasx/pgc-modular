@@ -8,7 +8,7 @@ from perceptron_mk1.manipula_arquivos_mk1 import *
 
 
 qte_itens_validar = 10
-qte_exemplos = 5
+qte_exemplos = 200
 qte_neuronios = qte_itens_validar
 
 erros_neuronios = []
@@ -24,6 +24,7 @@ for neuronio in range(qte_neuronios):
         for exemplo_numero in lista_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
             entrada = imagem_para_array_normalizado(exemplo_numero)
             output = executa_rede(entrada, pesos, bias, limiar_final, False)
+            # print(output)
 
             if neuronio == lista_do_numero:
                 target = 1
