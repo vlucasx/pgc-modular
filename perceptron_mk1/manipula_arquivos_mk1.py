@@ -27,11 +27,11 @@ def extrair_parametros_arquivo(caminho_arquivo):
 
     return pesos, bias, limiar_final
 
-def cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos):
+def cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,train_or_test):
     lista_numeros = []
     for i in range(qte_itens_treinar):
         print('pegando', qte_exemplos,"exemplos do número",i)
-        pasta = Path("C:/Users/Lucas/Desktop/MINST_DATASET_PNG/test/"+str(i))
+        pasta = Path("/home/lusilvestre/Área de Trabalho/MINST_DATASET_PNG/"+str(train_or_test)+"/"+str(i))
         exemplos_numero = listar_arquivos(pasta, limite=qte_exemplos)
         lista_numeros.append(exemplos_numero)
     

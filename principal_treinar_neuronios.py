@@ -14,18 +14,19 @@ for i in range(qte_entradas):
 
 tx = 0.01
 velocidade = 0.001
-max_rodadas = 500
+max_rodadas = 600
 printar = False
-desloc_fun = True
+desloc_fun = False
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 qte_itens_treinar = 10
 qte_exemplos = 100
+plotar = False
 # ------------
 qte_neuronios = qte_itens_treinar
 
 
 erros_neuronios = []
-lista_de_lista_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, 'train') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 for neuronio in range(qte_neuronios):
     erros = 0
@@ -48,5 +49,5 @@ for neuronio in range(qte_neuronios):
 
     lista_entradas_validacao = lista_entradas_treinamento
     targets_validacao = targets_treinamento
-    relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos_iniciais, bias_inicial, tx, limiar_inicial, velocidade, max_rodadas, printar, desloc_fun, tipo_fun)
+    relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos_iniciais, bias_inicial, tx, limiar_inicial, velocidade, max_rodadas, printar, desloc_fun, tipo_fun, plotar)
     salva_arquivo("relatorios_treino/relatorio_treino_e_validacao_"+str(neuronio)+".txt", relatorio)

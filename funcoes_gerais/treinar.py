@@ -6,7 +6,10 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
     numIt = 4
     p=0
     erro = 0
+    erros_por_rodada = []
+    qte_entradas = len(lista_entradas)
     for r in range(max_rodadas):
+        qte_erros = 0
         erros = 0
         i=0
         errou = False
@@ -15,7 +18,7 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
         for entradas in lista_entradas:
             net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
             output = escolhe_fun_ativacao(net, limiar, tipo_fun) # limiar é o mesmo que deslocamento dependendo da função de ativação
-            erro = erro_fun(targets[i],output)
+            erro = erro_fun(targets[i],output, tipo_fun)
             pesos = pesos_fun(pesos,tx, erro, entradas)
             erros = erros + abs(erro)
             
@@ -27,6 +30,7 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
             i=i+1
             if erro != 0:
                 errou = True
+                qte_erros = qte_erros+1
 
         rodadas = r+1 # começa do 0, por isso soma +1
         if force == False:
@@ -37,24 +41,32 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
                 for entradas in lista_entradas: # procura por algum erro
                     net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
                     output = funcao_fun(net, limiar)
-                    erro = erro_fun(targets[i],output)
+                    erro = erro_fun(targets[i],output,tipo_fun)
                     i=i+1
                     if erro != 0:
                         errou = True
                         break
                     
                 if errou == False:
+                    erros_por_rodada.append(qte_erros)
                     break  
         else:
             if p > numIt:
+                erros_por_rodada.append(qte_erros)
                 break
             p=p+1
+
+        erros_por_rodada.append(qte_erros)
 
     if printar == True:  
         print("pesos: ", pesos)
         print("bias:", bias)
         print("rodadas:", rodadas)
-    
-    return pesos, bias, rodadas, limiar
+     
+    porc_erros_por_rodada = []
+    for erro_rodada in erros_por_rodada:
+        porc_erros_por_rodada.append(100*(erro_rodada/qte_entradas))
+        
+    return pesos, bias, rodadas, limiar, porc_erros_por_rodada
 
 

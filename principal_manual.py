@@ -17,8 +17,8 @@ velocidade = 0.001
 limiar = 0
 max_rodadas = 200
 printar = True
-desloc_fun = True
+desloc_fun = False
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
-
-relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos, bias, tx, limiar, velocidade, max_rodadas, printar, desloc_fun, tipo_fun)
+plotar = False
+relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos, bias, tx, limiar, velocidade, max_rodadas, printar, desloc_fun, tipo_fun, plotar)
 salva_arquivo("relatorio_treino_e_validacao.txt", relatorio)
