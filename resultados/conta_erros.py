@@ -1,10 +1,10 @@
 from funcoes_gerais.executa_rede import *
 from gera_relatorios.resultado_treinamento import *
-def conta_erros(lista_entradas, targets, pesos, bias, limiar, printar):
+def conta_erros(lista_entradas, targets, pesos, bias, limiar, printar, tipo_fun):
     erros = 0
     i=0
     for entrada in lista_entradas:
-        output = executa_rede(entrada, pesos, bias, limiar, printar)
+        output = executa_rede(entrada, pesos, bias, limiar, printar, tipo_fun)
         erro = targets[i] - output
         i=i+1
         if erro != 0:
