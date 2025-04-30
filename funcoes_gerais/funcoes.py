@@ -38,7 +38,7 @@ def funcao_fun_sigmoide(net, desloc):
     # t arbitrário = 0.066
     # output = 1/(1+e^(-(net-desloc)/t))
     t = 0.066
-    output = 1 / (1 + math.exp(- ((net - desloc) / t)))
+    output = 1 / (1 + math.exp(((-net - desloc) / t)))
     return output
 
 def escolhe_fun_ativacao(net, limiar, tipo_fun):
@@ -51,9 +51,18 @@ def escolhe_fun_ativacao(net, limiar, tipo_fun):
         output = funcao_fun_sigmoide(net, desloc)    
     return output
 
-def erro_fun(target, output):
+def erro_fun(target, output, tipo_fun):
     # erro = target - output (0 ou 1 ou -1)
-    erro = target - output
+
+    if tipo_fun == 'degrau':
+        erro = target - output
+    else:
+        # se a função de ativação for contínua, adiciona uma tolerância ao erro de 0.05
+        if abs(target-output) < 0.05:
+            erro = 0
+        else:
+            erro = target-output
+
     return erro
 
 def pontos_corte_fun(limiar, bias, pesos):
@@ -66,7 +75,7 @@ def exemplo():
     print(bias_fun(1.5,0.1,-1))
     print(pesos_fun([1,2,3], 0.1, 1, [0,0,1]))
     print(funcao_fun(0.4,1))
-    print(erro_fun(0,1))
+    print(erro_fun(0,1,'degrau'))
     print(pontos_corte_fun(1,0.3,[1,2,3]))
 
 # exemplo()
