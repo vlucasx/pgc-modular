@@ -14,7 +14,7 @@ for i in range(qte_entradas):
 
 tx = 0.01
 velocidade = 0.001
-max_rodadas = 600
+max_rodadas = 100
 printar = False
 desloc_fun = False
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
@@ -23,10 +23,8 @@ qte_exemplos = 100
 plotar = False
 # ------------
 qte_neuronios = qte_itens_treinar
-
-
 erros_neuronios = []
-lista_de_lista_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, 'train') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_caminho_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, 'train') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 for neuronio in range(qte_neuronios):
     erros = 0
@@ -34,7 +32,7 @@ for neuronio in range(qte_neuronios):
     
     targets_treinamento = []
     lista_entradas_treinamento = []
-    for lista_exemplos_numeros in lista_de_lista_exemplos_numeros: # para cada lista de exemplos de numeros, ex: ['2'1,'2'2,'2'3]´
+    for lista_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: # para cada lista de exemplos de numeros, ex: ['2'1,'2'2,'2'3]´
 
         for exemplo_numero in lista_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
             entrada = imagem_para_array_normalizado(exemplo_numero)            
