@@ -70,3 +70,26 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
     return pesos, bias, rodadas, limiar, porc_erros_por_rodada
 
 
+def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, printar, desloc_fun, tipo_fun):
+
+
+    net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
+    output = escolhe_fun_ativacao(net, limiar, tipo_fun) # limiar é o mesmo que deslocamento dependendo da função de ativação
+    erro = erro_fun(target,output)
+    pesos = pesos_fun(pesos,tx, erro, entradas)
+    erro_abs = abs(erro)
+    
+    if desloc_fun == True:
+        limiar = calcula_novo_limiar(limiar, velocidade, output)
+    else:
+        bias = bias_fun(bias, tx, erro)
+
+
+    if printar == True:  
+        print("pesos: ", pesos)
+        print("bias:", bias)
+     
+
+    return pesos, bias, limiar, erro_abs
+
+
