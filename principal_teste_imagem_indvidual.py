@@ -9,7 +9,7 @@ entrada = imagem_para_array_normalizado(caminho_imagem)
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 resultados = []
 for neuronio in range(qte_neuronios):
-    pesos, bias, limiar_final = extrair_parametros_arquivo("relatorios_treino/relatorio_treino_e_validacao_"+str(neuronio)+".txt") # neuronio do 0  
+    pesos, bias, limiar_final = extrair_parametros_arquivo("relatorios_treino/separado_relatorio_treino_e_validacao_"+str(neuronio)+".txt") # neuronio do 0  
     output = executa_rede(entrada, pesos, bias, limiar_final, False, tipo_fun)
     print("output:", output)
     resultados.append(output)
