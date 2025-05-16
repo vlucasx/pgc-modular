@@ -51,18 +51,9 @@ def escolhe_fun_ativacao(net, limiar, tipo_fun):
         output = funcao_fun_sigmoide(net, desloc)    
     return output
 
-def erro_fun(target, output, tipo_fun):
+def erro_fun(target, output):
     # erro = target - output (0 ou 1 ou -1)
-
-    if tipo_fun == 'degrau':
-        erro = target - output
-    else:
-        # se a função de ativação for contínua, adiciona uma tolerância ao erro de 0.05
-        if abs(target-output) < 0.05:
-            erro = 0
-        else:
-            erro = target-output
-
+    erro = target - output
     return erro
 
 def pontos_corte_fun(limiar, bias, pesos):
