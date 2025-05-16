@@ -171,3 +171,4 @@ cython_debug/
 *.png
 *.rar
 zoutros_codigos/
+teste.py
