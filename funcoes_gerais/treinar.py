@@ -18,7 +18,7 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
         for entradas in lista_entradas:
             net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
             output = escolhe_fun_ativacao(net, limiar, tipo_fun) # limiar é o mesmo que deslocamento dependendo da função de ativação
-            erro = erro_fun(targets[i],output, tipo_fun)
+            erro = erro_fun(targets[i],output)
             pesos = pesos_fun(pesos,tx, erro, entradas)
             erros = erros + abs(erro)
             
@@ -41,7 +41,7 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
                 for entradas in lista_entradas: # procura por algum erro
                     net = net_fun(entradas, pesos, bias) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
                     output = funcao_fun(net, limiar)
-                    erro = erro_fun(targets[i],output,tipo_fun)
+                    erro = erro_fun(targets[i],output)
                     i=i+1
                     if erro != 0:
                         errou = True

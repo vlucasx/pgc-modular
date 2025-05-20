@@ -66,7 +66,7 @@ def exemplo():
     print(bias_fun(1.5,0.1,-1))
     print(pesos_fun([1,2,3], 0.1, 1, [0,0,1]))
     print(funcao_fun(0.4,1))
-    print(erro_fun(0,1,'degrau'))
+    print(erro_fun(0,1))
     print(pontos_corte_fun(1,0.3,[1,2,3]))
 
 # exemplo()
