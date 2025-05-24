@@ -8,7 +8,7 @@ from perceptron_mk1.manipula_arquivos_mk1 import *
 # Configuração
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 # desloc_fun = False
-qte_itens_testar = 10
+qte_itens_testar = 2
 qte_exemplos_teste = 1  # mesmo tamanho do treino para comparar
 qte_neuronios = qte_itens_testar
 printar = False
@@ -23,7 +23,6 @@ lista_de_lista_caminho_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_
 neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:
     neuronio['pesos'], neuronio['bias'], neuronio['limiar'] = extrair_parametros_arquivo("relatorios_treino/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt") # neuronio do 0  
-
 
 erros_por_numero = []
 
@@ -46,6 +45,9 @@ for lista_caminho_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: #
             output = escolhe_fun_ativacao(net, neuronio['limiar'], tipo_fun) # limiar é o mesmo que deslocamento dependendo da função de ativação
             erro = erro_fun(target,output)
             erro_abs = abs(erro)
+            print("")
+            print("testanto neuronio:", neuronio['numero_neuronio'], "para o numero", numero_sendo_treinado)
+            print('net:', net, '| target:', target, '| output:', output)
             # print('output neuronio',str(neuronio['numero_neuronio']),'para o numero',numero_sendo_treinado,':',str(output))
 
             if erro != 0:
@@ -66,6 +68,13 @@ for i in range(qte_itens_testar):
     print('Erros para o número',str(i),":",erros_por_numero[i],'| qte exemplos de teste:',str(qte_exemplos_teste),'| Porcentagem de erros:', percentual_erro)
 
 
+erros_totais = 0
+for erros in erros_por_numero:
+    erros_totais = erros_totais+erros
+
+
+percentual_erro = (erros_totais * 100.0) / (qte_exemplos_teste*qte_itens_testar)
+print("Taxa de erros geral:", percentual_erro)
 
 
 # # Resultados

@@ -14,12 +14,12 @@ for i in range(qte_entradas):
 
 tx = 0.01
 velocidade = 0.001
-max_rodadas = 100
+max_rodadas = 1
 printar = False
-desloc_fun = True
+desloc_fun = False
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
-qte_itens_treinar = 10
-qte_exemplos = 300 # até 5000
+qte_itens_treinar = 2
+qte_exemplos = 1 # até 5000
 total_exemplos = qte_itens_treinar * qte_exemplos
 plotar = False
 # ------------
@@ -39,18 +39,25 @@ for epoca in range(max_rodadas):
     numero_sendo_treinado = 0
     erros = 0
 
+    print("Rodada:", epoca)
+
     for lista_caminho_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: # para cada lista de exemplos de numeros, ex: [['1'1,'1'2,'1'3],['2'1,'2'2,'2'3]]´
-
+        print(" Lista de exemplos do numero", numero_sendo_treinado,":")
+        exemplo_sendo_treinado = 0
         for caminho_exemplo_numero in lista_caminho_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
+            print("         ",exemplo_sendo_treinado, "exemplo sendo treinado do numero", numero_sendo_treinado)
             exemplo_numero = imagem_para_array_normalizado(caminho_exemplo_numero)
-
             errou = False
+
             for neuronio in neuronios:
                 if numero_sendo_treinado == neuronio['numero_neuronio']:
                     target = 1
                 else:
                     target = 0
                 
+                print("")
+                print("        Treinando neuronio:", neuronio['numero_neuronio'],"para numero", numero_sendo_treinado,"ex ("+str(exemplo_sendo_treinado)+")")
+
                 neuronio['pesos'], neuronio['bias'], neuronio['limiar'], erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)
 
                 if erro != 0:
@@ -58,12 +65,68 @@ for epoca in range(max_rodadas):
 
             if errou == True:
                 erros = erros+1
+        
+            exemplo_sendo_treinado = exemplo_sendo_treinado+1
+
+        print("")
+
 
         numero_sendo_treinado = numero_sendo_treinado+1
 
     erros_por_epoca.append(erros)
     percentual_erro = (erros * 100.0) / total_exemplos
     print('Erros na epoca', epoca,":",erros, '| Porcentagem de erros na epoca:', percentual_erro)
+
+
+# =================== Rodada final sem atualização de pesos ==============================================
+
+
+erros_finais_ultima_epoca = 0
+numero_sendo_treinado = 0
+erros = 0
+
+print("")
+print("Repetindo a ultima rodada:", epoca)
+
+for lista_caminho_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: # para cada lista de exemplos de numeros, ex: [['1'1,'1'2,'1'3],['2'1,'2'2,'2'3]]´
+    print(" Lista de exemplos do numero", numero_sendo_treinado,":")
+    exemplo_sendo_treinado = 0
+    for caminho_exemplo_numero in lista_caminho_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
+        print("         ",exemplo_sendo_treinado, "exemplo sendo treinado do numero", numero_sendo_treinado)
+        exemplo_numero = imagem_para_array_normalizado(caminho_exemplo_numero)
+        errou = False
+
+        for neuronio in neuronios:
+            if numero_sendo_treinado == neuronio['numero_neuronio']:
+                target = 1
+            else:
+                target = 0
+            
+            print("")
+            print("        Treinando neuronio:", neuronio['numero_neuronio'],"para numero", numero_sendo_treinado,"ex ("+str(exemplo_sendo_treinado)+")")
+
+            # apenas executa a rede, sem treinar: sem atualizar pesos, bias ou limiar, apenas retornando os erros
+            _, _, _, erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)
+
+            if erro != 0:
+                errou = True
+
+        if errou == True:
+            erros = erros+1
+    
+        exemplo_sendo_treinado = exemplo_sendo_treinado+1
+
+
+
+    numero_sendo_treinado = numero_sendo_treinado+1
+
+erros_finais_ultima_epoca = erros
+percentual_erro = (erros * 100.0) / total_exemplos
+print('Erros na epoca', epoca,", época final:",erros, '| Porcentagem de erros na epoca:', percentual_erro)
+
+
+
+
 
 
 for neuronio in neuronios:
