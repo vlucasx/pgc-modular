@@ -79,6 +79,8 @@ def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, pri
     pesos = pesos_fun(pesos,tx, erro, entradas)
     erro_abs = abs(erro)
     
+    # print('             net:', net, '| target:', target, '| output:', output)
+
     if desloc_fun == True:
         limiar = calcula_novo_limiar(limiar, velocidade, output)
     else:
@@ -93,3 +95,23 @@ def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, pri
     return pesos, bias, limiar, erro_abs
 
 
+
+def treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_sendo_treinado, tx, velocidade, printar, desloc_fun, tipo_fun):
+
+    rede_errou = False
+    
+    for neuronio in neuronios:  # para cada neuronio
+        if numero_sendo_treinado == neuronio['numero_neuronio']:
+            target = 1
+        else:
+            target = 0
+
+        if atualiza_pesos == True:
+            neuronio['pesos'], neuronio['bias'], neuronio['limiar'], erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)
+        else:
+            _, _, _, erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)
+        
+        if erro != 0: # se o neuronio da vez errou:
+            rede_errou = True # então a rede errou
+
+    return neuronios, rede_errou
