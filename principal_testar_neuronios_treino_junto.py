@@ -8,81 +8,50 @@ from perceptron_mk1.manipula_arquivos_mk1 import *
 # Configuração
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 # desloc_fun = False
-qte_itens_testar = 2
-qte_exemplos_teste = 1  # mesmo tamanho do treino para comparar
+qte_itens_testar = 10
+qte_exemplos_teste = 700  # mesmo tamanho do treino para comparar
 qte_neuronios = qte_itens_testar
 printar = False
 desloc_fun = True
 total_exemplos = qte_itens_testar * qte_exemplos_teste
 plotar = False
 
-
 erros_neuronios = []
-lista_de_lista_caminho_exemplos_numeros = cria_lista_de_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'train') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'test') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:
     neuronio['pesos'], neuronio['bias'], neuronio['limiar'] = extrair_parametros_arquivo("relatorios_treino/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt") # neuronio do 0  
 
-erros_por_numero = []
+atualiza_pesos = False
 
-numero_sendo_treinado = 0
-erros = 0
+# ============================================
 
-for lista_caminho_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: # para cada lista de exemplos de numeros, ex: [['1'1,'1'2,'1'3],['2'1,'2'2,'2'3]]´
-
-    for caminho_exemplo_numero in lista_caminho_exemplos_numeros: # para cada numero de exemplo na lista de numeros, ex: '2'1
-        exemplo_numero = imagem_para_array_normalizado(caminho_exemplo_numero)
-
-        errou = False
-        for neuronio in neuronios:
-            if numero_sendo_treinado == neuronio['numero_neuronio']:
-                target = 1
-            else:
-                target = 0
-            
-            net = net_fun(exemplo_numero, neuronio['pesos'], neuronio['bias']) # net entra 1 "linha" de dados por vez para todas as entradas e pesos
-            output = escolhe_fun_ativacao(net, neuronio['limiar'], tipo_fun) # limiar é o mesmo que deslocamento dependendo da função de ativação
-            erro = erro_fun(target,output)
-            erro_abs = abs(erro)
-            print("")
-            print("testanto neuronio:", neuronio['numero_neuronio'], "para o numero", numero_sendo_treinado)
-            print('net:', net, '| target:', target, '| output:', output)
-            # print('output neuronio',str(neuronio['numero_neuronio']),'para o numero',numero_sendo_treinado,':',str(output))
-
-            if erro != 0:
-                errou = True
-
-        if errou == True:
-            erros = erros+1
-
-    erros_por_numero.append(erros)
-    erros = 0
-    numero_sendo_treinado = numero_sendo_treinado+1
-
-
+lista_ex_numeros_labeled_shuffled = cria_lista_de_exemplos_de_numeros_com_label_shuffled(lista_de_lista_caminho_exemplos_numeros)
+lista_erros_por_tipo_numero_por_epoca_inicial = []
 
 for i in range(qte_itens_testar):
-
-    percentual_erro = (erros_por_numero[i] * 100.0) / qte_exemplos_teste
-    print('Erros para o número',str(i),":",erros_por_numero[i],'| qte exemplos de teste:',str(qte_exemplos_teste),'| Porcentagem de erros:', percentual_erro)
+    lista_erros_por_tipo_numero_por_epoca_inicial.append(0)
 
 
-erros_totais = 0
-for erros in erros_por_numero:
-    erros_totais = erros_totais+erros
+lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_inicial.copy()
+for ex_num_labeled_shuffled in lista_ex_numeros_labeled_shuffled:
+    numero_sendo_treinado = ex_num_labeled_shuffled[0]
+    exemplo_numero = ex_num_labeled_shuffled[1]
+    _, rede_errou = treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_sendo_treinado, 0, 0, printar, desloc_fun, tipo_fun)
+    if rede_errou == True: # se a rede errou:
+        lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado] = lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado]+1 # então o tipo de numero da vez acumula mais um erro
 
 
-percentual_erro = (erros_totais * 100.0) / (qte_exemplos_teste*qte_itens_testar)
-print("Taxa de erros geral:", percentual_erro)
+# ========= resultados ======================
+i=0
+erros_totais_epoca = 0
+for erro_numero_sendo_treinado in lista_erros_por_tipo_numero_por_epoca:
+    porc_erros = (100*erro_numero_sendo_treinado)/(qte_exemplos_teste)
+    print("erros para o numero "+str(i)+":", erro_numero_sendo_treinado, " porc erros:", str(porc_erros)+"%")
+    erros_totais_epoca = erros_totais_epoca+erro_numero_sendo_treinado
+    i=i+1
 
-
-# # Resultados
-# acertos = total_exemplos - erros
-# percentual_acerto = (acertos * 100.0) / total_exemplos
-
-# print("\n======= RESULTADOS DO TESTE =======")
-# print("Total de exemplos de teste:", total_exemplos)
-# print("Total de acertos:", acertos)
-# print("Total de erros:", erros)
-# print("Acurácia: {:.2f}%".format(percentual_acerto))
+porc_erros_epoca = (100*erros_totais_epoca)/(qte_exemplos_teste*qte_itens_testar)
+print("porc erros epoca:", str(porc_erros_epoca)+"%")
+print("")
