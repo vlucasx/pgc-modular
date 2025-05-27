@@ -15,12 +15,12 @@ for i in range(qte_entradas):
 
 tx = 0.01
 velocidade = 0.001
-max_rodadas = 100
+max_rodadas = 300
 printar = False
 desloc_fun = False
-tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
+tipo_fun = 'identidade' # opções: sigmoide, degrau, identidade
 qte_itens_treinar = 10
-qte_exemplos = 1000 # até 5000
+qte_exemplos = 100 # até 5000
 total_exemplos = qte_itens_treinar * qte_exemplos
 plotar = False
 # ------------
@@ -39,6 +39,10 @@ for i in range(qte_itens_treinar):
     lista_erros_por_tipo_numero_por_epoca_inicial.append(0)
 
 atualiza_pesos = True
+
+lista_erros_numero_epoca = []
+lista_porc_erros_epoca = []
+
 for epoca in range(max_rodadas):
 
     lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_inicial.copy()
@@ -55,7 +59,7 @@ for epoca in range(max_rodadas):
             lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado] = lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado]+1 # então o tipo de numero da vez acumula mais um erro
 
     # ========= resultados ======================
-
+    lista_erros_numero_epoca.append(lista_erros_por_tipo_numero_por_epoca)
     i=0
     erros_totais_epoca = 0
     for erro_numero_sendo_treinado in lista_erros_por_tipo_numero_por_epoca:
@@ -67,6 +71,17 @@ for epoca in range(max_rodadas):
     porc_erros_epoca = (100*erros_totais_epoca)/(qte_exemplos*qte_itens_treinar)
     print("porc erros epoca:", str(porc_erros_epoca)+"%")
     print("")
+    lista_porc_erros_epoca.append(porc_erros_epoca)
+
+
+plotar_curva_porc_de_erros(lista_porc_erros_epoca)
+
+# RESULTADOS QUE CONSEGUI (usando bias)
+# 1000 exemplos:
+# 100 rodadas, 33% treino, 37% teste
+
+# 1000 exemplos:
+# 1000 rodadas, 20.27% treino, 25.88% teste
 
 
 for neuronio in neuronios:
