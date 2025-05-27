@@ -1,4 +1,7 @@
 from pathlib import Path
+import random
+from perceptron_mk1.converte_imagem import *
+
 
 def listar_arquivos(pasta, limite=None):
     arquivos = list(Path(pasta).glob('*'))
@@ -27,7 +30,7 @@ def extrair_parametros_arquivo(caminho_arquivo):
 
     return pesos, bias, limiar_final
 
-def cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,train_or_test):
+def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,train_or_test):
     lista_numeros = []
     for i in range(qte_itens_treinar):
         print('pegando', qte_exemplos,"exemplos do número",i)
@@ -42,4 +45,24 @@ def cria_lista_de_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,train_or_t
 # exemplo:
 # pesos, bias, limiar_final = extrair_parametros_arquivo('relatorios_treino/relatorio_treino_e_validacao_0.txt')
 
+
+def cria_lista_de_exemplos_de_numeros_com_label_shuffled(lista_de_lista_caminho_exemplos_numeros):
+    numero_sendo_treinado = 0
+    lista_exemplos_numeros = []    
+    for lista_caminho_exemplos_numeros in lista_de_lista_caminho_exemplos_numeros: # (tipo de numero). para cada lista de exemplos de numeros, ex: [['1'1,'1'2,'1'3],['2'1,'2'2,'2'3]]´
+        # print("Lista de exemplos do numero", numero_sendo_treinado,":")
+        for caminho_exemplo_numero in lista_caminho_exemplos_numeros: # (exemplo de tipo de numero). para cada numero de exemplo na lista de numeros, ex: '2'1
+            # print("         ",exemplo_sendo_treinado, "exemplo sendo treinado do numero", numero_sendo_treinado)
+            ex_numero_tipo_numero = []
+            exemplo_numero = imagem_para_array_normalizado(caminho_exemplo_numero)
+            # cria um vetor de vetores do tipo [[tipo_numero_1,ex_numero_1], [tipo_numero_2,ex_numero_2],...,[tipo_numero_2,ex_numero_1],[tipo_numero_2,ex_numero_2],...]:
+            ex_numero_tipo_numero.append(numero_sendo_treinado)
+            ex_numero_tipo_numero.append(exemplo_numero)
+            lista_exemplos_numeros.append(ex_numero_tipo_numero)
+
+        numero_sendo_treinado = numero_sendo_treinado+1
+
+    random.seed('semente')
+    random.shuffle(lista_exemplos_numeros)
+    return lista_exemplos_numeros
 
