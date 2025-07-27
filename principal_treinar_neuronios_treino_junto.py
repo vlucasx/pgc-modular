@@ -15,12 +15,12 @@ for i in range(qte_entradas):
 
 tx = 0.01
 velocidade = 0.001
-max_rodadas = 300
+max_rodadas = 1000
 printar = False
-desloc_fun = False
-tipo_fun = 'identidade' # opções: sigmoide, degrau, identidade
+desloc_fun = True
+tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 qte_itens_treinar = 10
-qte_exemplos = 100 # até 5000
+qte_exemplos = 4000 # até 5000
 total_exemplos = qte_itens_treinar * qte_exemplos
 plotar = False
 # ------------
@@ -46,7 +46,7 @@ lista_porc_erros_epoca = []
 for epoca in range(max_rodadas):
 
     lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_inicial.copy()
-    print("Rodada:", epoca, "     qte exemplos:", qte_exemplos)
+    print("Rodada:", epoca,"de" , max_rodadas,"     qte exemplos:", qte_exemplos)
     if max_rodadas - epoca == 1:
         atualiza_pesos = False
         print("ultima rodada, nao atualiza pesos")
@@ -76,14 +76,6 @@ for epoca in range(max_rodadas):
 
 plotar_curva_porc_de_erros(lista_porc_erros_epoca)
 
-# RESULTADOS QUE CONSEGUI (usando bias)
-# 1000 exemplos:
-# 100 rodadas, 33% treino, 37% teste
-
-# 1000 exemplos:
-# 1000 rodadas, 20.27% treino, 25.88% teste
-
-
 for neuronio in neuronios:
     relatorio = ''
     relatorio = relatorio+'Resultados neuronio '+str(neuronio['numero_neuronio'])+':\n'
@@ -91,6 +83,6 @@ for neuronio in neuronios:
     relatorio = relatorio+'pesos:'+pesos+'\n'
     relatorio = relatorio+'bias:'+str(neuronio['bias'])+'\n'
     relatorio = relatorio+'limiar final:'+str(neuronio['limiar'])+'\n'
-    salva_arquivo("relatorios_treino/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
+    salva_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
     
 

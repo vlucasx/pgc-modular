@@ -48,4 +48,4 @@ for neuronio in range(qte_neuronios):
     lista_entradas_validacao = lista_entradas_treinamento
     targets_validacao = targets_treinamento
     relatorio = principal_treinar(lista_entradas_treinamento, targets_treinamento, lista_entradas_validacao, targets_validacao, pesos_iniciais, bias_inicial, tx, limiar_inicial, velocidade, max_rodadas, printar, desloc_fun, tipo_fun, plotar)
-    salva_arquivo("relatorios_treino/separado_relatorio_treino_e_validacao_"+str(neuronio)+".txt", relatorio)
+    salva_arquivo("hiperparametros/separado_relatorio_treino_e_validacao_"+str(neuronio)+".txt", relatorio)

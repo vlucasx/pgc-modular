@@ -9,7 +9,7 @@ from perceptron_mk1.manipula_arquivos_mk1 import *
 tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
 # desloc_fun = False
 qte_itens_testar = 10
-qte_exemplos_teste = 700  # mesmo tamanho do treino para comparar
+qte_exemplos_teste = 4000  # mesmo tamanho do treino para comparar
 qte_neuronios = qte_itens_testar
 printar = False
 desloc_fun = True
@@ -21,7 +21,7 @@ lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_num
 
 neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:
-    neuronio['pesos'], neuronio['bias'], neuronio['limiar'] = extrair_parametros_arquivo("relatorios_treino/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt") # neuronio do 0  
+    neuronio['pesos'], neuronio['bias'], neuronio['limiar'] = extrair_parametros_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt") # neuronio do 0  
 
 atualiza_pesos = False
 

@@ -79,8 +79,6 @@ def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, pri
     pesos = pesos_fun(pesos,tx, erro, entradas)
     erro_abs = abs(erro)
     
-    # print('             net:', net, '| target:', target, '| output:', output)
-
     if desloc_fun == True:
         limiar = calcula_novo_limiar(limiar, velocidade, output)
     else:

@@ -34,8 +34,8 @@ def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,t
     lista_numeros = []
     for i in range(qte_itens_treinar):
         print('pegando', qte_exemplos,"exemplos do número",i)
-        # pasta = Path("/home/lusilvestre/Área de Trabalho/MINST_DATASET_PNG/"+str(train_or_test)+"/"+str(i))
-        pasta = Path("C:/Users/Lucas/Desktop/MINST_DATASET_PNG/"+str(train_or_test)+"/"+str(i))
+        pasta = Path("C://Users/Lucas/Desktop/MINST_DATASET_PNG/"+str(train_or_test)+"/"+str(i))
+        # pasta = Path("C:/Users/Lucas/Desktop/MINST_DATASET_PNG/"+str(train_or_test)+"/"+str(i))
         exemplos_numero = listar_arquivos(pasta, limite=qte_exemplos)
         lista_numeros.append(exemplos_numero)
     
@@ -43,7 +43,7 @@ def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,t
 
 
 # exemplo:
-# pesos, bias, limiar_final = extrair_parametros_arquivo('relatorios_treino/relatorio_treino_e_validacao_0.txt')
+# pesos, bias, limiar_final = extrair_parametros_arquivo('hiperparametros/relatorio_treino_e_validacao_0.txt')
 
 
 def cria_lista_de_exemplos_de_numeros_com_label_shuffled(lista_de_lista_caminho_exemplos_numeros):

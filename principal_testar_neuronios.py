@@ -16,7 +16,7 @@ erros_neuronios = []
 lista_de_lista_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_validar, qte_exemplos, 'test') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 for neuronio in range(qte_neuronios):
-    pesos, bias, limiar_final = extrair_parametros_arquivo("relatorios_treino/separado_relatorio_treino_e_validacao_"+str(neuronio)+".txt") # neuronio do 0  
+    pesos, bias, limiar_final = extrair_parametros_arquivo("hiperparametros/separado_relatorio_treino_e_validacao_"+str(neuronio)+".txt") # neuronio do 0  
     erros = 0
     lista_do_numero = 0
 
