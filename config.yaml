@@ -1,0 +1,13 @@
+bias_inicial: 0
+limiar_inicial: 0
+tx: 0.01
+velocidade: 0.001
+max_rodadas: 100
+qte_itens_treinar: 10
+qte_exemplos: 1000  # até 5000
+desloc_fun: True
+tipo_fun: degrau  # opções: sigmoide, degrau, identidade
+printar: False
+plotar: False
+caminho_arquivos_windows: "C://Users/Lucas/Desktop/MINST_DATASET_PNG/"
+caminho_arquivos_linux: "/home/lusilvestre/Área de Trabalho/MINST_DATASET_PNG/"
