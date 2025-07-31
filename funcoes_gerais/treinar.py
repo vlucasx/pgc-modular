@@ -94,7 +94,7 @@ def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, pri
 
 
 
-def treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_sendo_treinado, tx, velocidade, printar, desloc_fun, tipo_fun):
+def treinar_varios_neuronios(neuronios, atualiza_variaveis, exemplo_numero, numero_sendo_treinado, tx, velocidade, printar, desloc_fun, tipo_fun):
 
     rede_errou = False
     
@@ -104,7 +104,7 @@ def treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_s
         else:
             target = 0
 
-        if atualiza_pesos == True:
+        if atualiza_variaveis == True:
             neuronio['pesos'], neuronio['bias'], neuronio['limiar'], erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)
         else:
             _, _, _, erro = treinar_1_por_vez(exemplo_numero, target, neuronio['pesos'], neuronio['bias'], tx, neuronio['limiar'], velocidade, printar, desloc_fun, tipo_fun)

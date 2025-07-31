@@ -45,7 +45,7 @@ lista_erros_por_tipo_numero_por_epoca_inicial = []
 for i in range(qte_itens_treinar):
     lista_erros_por_tipo_numero_por_epoca_inicial.append(0)
 
-atualiza_pesos = True
+atualiza_variaveis = True
 
 lista_erros_numero_epoca = []
 lista_porc_erros_epoca = []
@@ -55,13 +55,13 @@ for epoca in range(max_rodadas):
     lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_inicial.copy()
     print("Rodada:", epoca,"de" , max_rodadas,"     qte exemplos:", qte_exemplos)
     if max_rodadas - epoca == 1:
-        atualiza_pesos = False
+        atualiza_variaveis = False
         print("ultima rodada, nao atualiza pesos")
 
     for ex_num_labeled_shuffled in lista_ex_numeros_labeled_shuffled:
         numero_sendo_treinado = ex_num_labeled_shuffled[0]
         exemplo_numero = ex_num_labeled_shuffled[1]
-        neuronios, rede_errou = treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_sendo_treinado, tx, velocidade, printar, desloc_fun, tipo_fun)
+        neuronios, rede_errou = treinar_varios_neuronios(neuronios, atualiza_variaveis, exemplo_numero, numero_sendo_treinado, tx, velocidade, printar, desloc_fun, tipo_fun)
         if rede_errou == True: # se a rede errou:
             lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado] = lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado]+1 # então o tipo de numero da vez acumula mais um erro
 

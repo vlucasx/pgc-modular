@@ -30,7 +30,7 @@ neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:
     neuronio['pesos'], neuronio['bias'], neuronio['limiar'] = extrair_parametros_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt") # neuronio do 0  
 
-atualiza_pesos = False
+atualiza_variaveis = False
 
 # ============================================
 
@@ -45,7 +45,7 @@ lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_in
 for ex_num_labeled_shuffled in lista_ex_numeros_labeled_shuffled:
     numero_sendo_treinado = ex_num_labeled_shuffled[0]
     exemplo_numero = ex_num_labeled_shuffled[1]
-    _, rede_errou = treinar_varios_neuronios(neuronios, atualiza_pesos, exemplo_numero, numero_sendo_treinado, 0, 0, printar, desloc_fun, tipo_fun)
+    _, rede_errou = treinar_varios_neuronios(neuronios, atualiza_variaveis, exemplo_numero, numero_sendo_treinado, 0, 0, printar, desloc_fun, tipo_fun)
     if rede_errou == True: # se a rede errou:
         lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado] = lista_erros_por_tipo_numero_por_epoca[numero_sendo_treinado]+1 # então o tipo de numero da vez acumula mais um erro
 
