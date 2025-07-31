@@ -4,20 +4,27 @@ from executa_neuronio.rodar_neuronio import *
 from funcoes_gerais.executa_rede import *
 from perceptron_mk1.converte_imagem import *
 from perceptron_mk1.manipula_arquivos_mk1 import *
+from manipula_arquivos.importa_config import *
     
 # Configuração
-tipo_fun = 'degrau' # opções: sigmoide, degrau, identidade
-# desloc_fun = False
-qte_itens_testar = 10
-qte_exemplos_teste = 4000  # mesmo tamanho do treino para comparar
+config = carregar_config_yaml('config.yaml')
+tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
+qte_itens_testar = config['qte_itens_treinar']
+qte_exemplos_teste = config['qte_exemplos']  # mesmo tamanho do treino para comparar
 qte_neuronios = qte_itens_testar
-printar = False
-desloc_fun = True
+printar = config['printar']
+desloc_fun = config['desloc_fun']
 total_exemplos = qte_itens_testar * qte_exemplos_teste
-plotar = False
+plotar = config['plotar']
+
+caminho_windows = config['caminho_arquivos_windows']
+caminho_linux = config['caminho_arquivos_linux']
+
+so = detectar_sistema_operacional()
+caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
 
 erros_neuronios = []
-lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'test') # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'test', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:
