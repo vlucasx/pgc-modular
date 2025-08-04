@@ -174,3 +174,4 @@ teste.py
 resultados_treino/
 resultados_treino_pytorch/
 hiperparametros/
+config.yaml
