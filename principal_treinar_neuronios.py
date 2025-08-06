@@ -33,7 +33,7 @@ caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_li
 # ------------
 qte_neuronios = qte_itens_treinar
 erros_neuronios = []
-lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, 'train', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, 'treino', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 for neuronio in range(qte_neuronios):
     erros = 0

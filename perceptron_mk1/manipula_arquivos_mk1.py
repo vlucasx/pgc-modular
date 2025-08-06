@@ -3,7 +3,7 @@ import random
 from perceptron_mk1.converte_imagem import *
 
 
-def listar_arquivos(pasta, limite=None):
+def listar_arquivos(pasta, limite):
     arquivos = list(Path(pasta).glob('*'))
     arquivos = [arq for arq in arquivos if arq.is_file()]
     if limite:
@@ -30,8 +30,14 @@ def extrair_parametros_arquivo(caminho_arquivo):
 
     return pesos, bias, limiar_final
 
-def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos,train_or_test, caminho_arquivos_final):
+def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, treino_ou_teste, caminho_arquivos_final):
     lista_numeros = []
+    train_or_test = ''
+    print('treino_ou_teste:', treino_ou_teste)
+    if treino_ou_teste == 'treino':
+        train_or_test = 'train'
+    elif treino_ou_teste == 'teste':
+        train_or_test = 'test'
 
     for i in range(qte_itens_treinar):
         print('pegando', qte_exemplos,"exemplos do número",i)

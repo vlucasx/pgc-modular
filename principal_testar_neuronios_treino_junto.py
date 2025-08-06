@@ -24,7 +24,7 @@ so = detectar_sistema_operacional()
 caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
 
 erros_neuronios = []
-lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'test', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_testar, qte_exemplos_teste, 'teste', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 
 neuronios = cria_neuronios(qte_neuronios)
 for neuronio in neuronios:

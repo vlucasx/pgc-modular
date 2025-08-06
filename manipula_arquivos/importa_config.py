@@ -2,7 +2,7 @@ import yaml
 import platform
 
 def carregar_config_yaml(caminho):
-    with open(caminho, 'r') as file:
+    with open(caminho, 'r', encoding='utf-8') as file:
         return yaml.safe_load(file)
     
 
