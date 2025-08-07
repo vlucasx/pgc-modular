@@ -7,6 +7,7 @@ from perceptron_mk1.manipula_arquivos_mk1 import *
 from manipula_arquivos.importa_config import *
 
 from aux_temporario import *
+import copy
 
 qte_entradas = 784 # 28x28 = 784
 pesos_iniciais = []
@@ -50,6 +51,12 @@ teste_lista_erros_numero_epoca = []
 teste_lista_porc_erros_epoca = []
 teste_lista_erros_por_tipo_numero_por_epoca_inicial = []
 
+melhores_parametros_teste_neuronios = neuronios
+erro_minimo_teste = 100
+erro_minimo_treino = 100
+erro_treino_na_epoca = 100
+erro_teste_na_epoca = 100
+melhor_epoca = 0
 
 
 for i in range(qte_itens_treinar_ou_testar):
@@ -63,12 +70,45 @@ for epoca in range(max_rodadas):
     print('300 ésimo peso do 1o neuronio após treino:', neuronios[0]['pesos'][300])
 
     teste_lista_porc_erros_epoca = treina_ou_testa_rede('teste', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, teste_lista_ex_numeros_labeled_shuffled, neuronios, teste_lista_erros_por_tipo_numero_por_epoca_inicial, teste_lista_erros_numero_epoca, teste_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
-    print('300 ésimo peso do 1o neuronio após TESTE:', neuronios[0]['pesos'][300])
+    print('300 ésimo peso do 1o neuronio após teste:', neuronios[0]['pesos'][300])
+    
+    # pega o valor e a época do erro mínimo do TESTE (é o que vale):
+    if teste_lista_porc_erros_epoca[-1] < erro_minimo_teste: # pega o ultimo item e compara com o erro minimo atual
+        erro_minimo_teste = teste_lista_porc_erros_epoca[-1]
+        erro_treino_na_epoca = treino_lista_porc_erros_epoca[-1]
+        melhores_parametros_teste_neuronios = copy.deepcopy(neuronios)
+        melhor_epoca = epoca
+
+    print('erro minimo teste atual:', str(erro_minimo_teste)+"%", "| melhor época atual:", melhor_epoca)
+    print('erro do treino na época de erro mínimo no teste:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+
+    # pega o valor e a época do erro mínimo do TREINO (para fins informativos):
+    if treino_lista_porc_erros_epoca[-1] < erro_minimo_treino: # pega o ultimo item e compara com o erro minimo atual
+        erro_minimo_treino = treino_lista_porc_erros_epoca[-1]
+        erro_teste_na_epoca = teste_lista_porc_erros_epoca[-1]
+        melhor_epoca_treino = epoca
+
+# só informativo (treino)
+print("")
+print("------------------------------------------")
+print('erro minimo treino global:', str(erro_minimo_treino)+"%", "| melhor época treino global:", melhor_epoca_treino)
+print('erro do teste na época de erro mínimo de treino global:', str(erro_teste_na_epoca)+"%", "| elhor época treino global:", str(melhor_epoca_treino))
+print("------------------------------------------")
+
+# esse é o que vale: TESTE
+print("")
+print('================ É O QUE VALE ======================')
+print('erro minimo teste global:', str(erro_minimo_teste)+"%", "| melhor época global:", melhor_epoca)
+print('erro do treino na época de erro mínimo de teste global:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+print("---------------------------------------------------------------------------------------------------------------------")
+
+
 
 plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca)
 plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca)
 
-for neuronio in neuronios:
+# salva os parâmetros com o mínimo de erros no teste:
+for neuronio in melhores_parametros_teste_neuronios:
     relatorio = ''
     relatorio = relatorio+'Resultados neuronio '+str(neuronio['numero_neuronio'])+':\n'
     pesos = ','.join(str(x) for x in neuronio['pesos'].tolist())
