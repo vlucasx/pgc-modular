@@ -49,14 +49,17 @@ atualiza_variaveis = True
 
 lista_erros_numero_epoca = []
 lista_porc_erros_epoca = []
+atualiza_parametros_ultima_rodada = True
 
 for epoca in range(max_rodadas):
 
     lista_erros_por_tipo_numero_por_epoca = lista_erros_por_tipo_numero_por_epoca_inicial.copy()
     print("Rodada:", epoca,"de" , max_rodadas,"     qte exemplos:", qte_exemplos)
-    if max_rodadas - epoca == 1:
-        atualiza_variaveis = False
-        print("ultima rodada, nao atualiza pesos")
+
+    if atualiza_parametros_ultima_rodada == False:
+        if max_rodadas - epoca == 1:
+            atualiza_variaveis = False
+            print("ultima rodada, nao atualiza pesos")
 
     for ex_num_labeled_shuffled in lista_ex_numeros_labeled_shuffled:
         numero_sendo_treinado = ex_num_labeled_shuffled[0]
