@@ -24,8 +24,8 @@ printar = config['printar']
 desloc_fun = config['desloc_fun']
 tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
 qte_itens_treinar_ou_testar = config['qte_itens_treinar']
-qte_exemplos = config['qte_exemplos'] # até 5000
-total_exemplos = qte_itens_treinar_ou_testar * qte_exemplos
+qte_exemplos_treino = config['qte_exemplos_treino'] # até 5000
+qte_exemplos_teste = config['qte_exemplos_teste']
 plotar = config['plotar']
 caminho_windows = config['caminho_arquivos_windows']
 caminho_linux = config['caminho_arquivos_linux']
@@ -38,14 +38,14 @@ neuronios = inicia_neuronios(neuronios, limiar_inicial, pesos_iniciais, bias_ini
 
 
 # variáves de treino
-treino_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos, 'treino', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+treino_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos_treino, 'treino', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 treino_lista_ex_numeros_labeled_shuffled = cria_lista_de_exemplos_de_numeros_com_label_shuffled(treino_lista_de_lista_caminho_exemplos_numeros)
 treino_lista_erros_numero_epoca = []
 treino_lista_porc_erros_epoca = []
 treino_lista_erros_por_tipo_numero_por_epoca_inicial = []
 
 # variáves de teste
-teste_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos, 'teste', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+teste_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos_teste, 'teste', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
 teste_lista_ex_numeros_labeled_shuffled = cria_lista_de_exemplos_de_numeros_com_label_shuffled(teste_lista_de_lista_caminho_exemplos_numeros)
 teste_lista_erros_numero_epoca = []
 teste_lista_porc_erros_epoca = []
@@ -66,10 +66,10 @@ for i in range(qte_itens_treinar_ou_testar):
 atualiza_parametros_ultima_rodada = True
 
 for epoca in range(max_rodadas):
-    treino_lista_porc_erros_epoca = treina_ou_testa_rede('treino', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, treino_lista_ex_numeros_labeled_shuffled, neuronios, treino_lista_erros_por_tipo_numero_por_epoca_inicial, treino_lista_erros_numero_epoca, treino_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
+    treino_lista_porc_erros_epoca = treina_ou_testa_rede('treino', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos_treino, qte_itens_treinar_ou_testar, treino_lista_ex_numeros_labeled_shuffled, neuronios, treino_lista_erros_por_tipo_numero_por_epoca_inicial, treino_lista_erros_numero_epoca, treino_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
     print('300 ésimo peso do 1o neuronio após treino:', neuronios[0]['pesos'][300])
 
-    teste_lista_porc_erros_epoca = treina_ou_testa_rede('teste', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, teste_lista_ex_numeros_labeled_shuffled, neuronios, teste_lista_erros_por_tipo_numero_por_epoca_inicial, teste_lista_erros_numero_epoca, teste_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
+    teste_lista_porc_erros_epoca = treina_ou_testa_rede('teste', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos_teste, qte_itens_treinar_ou_testar, teste_lista_ex_numeros_labeled_shuffled, neuronios, teste_lista_erros_por_tipo_numero_por_epoca_inicial, teste_lista_erros_numero_epoca, teste_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
     print('300 ésimo peso do 1o neuronio após teste:', neuronios[0]['pesos'][300])
     
     # pega o valor e a época do erro mínimo do TESTE (é o que vale):

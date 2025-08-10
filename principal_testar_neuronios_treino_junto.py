@@ -10,7 +10,7 @@ from manipula_arquivos.importa_config import *
 config = carregar_config_yaml('config.yaml')
 tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
 qte_itens_testar = config['qte_itens_treinar']
-qte_exemplos_teste = config['qte_exemplos']  # mesmo tamanho do treino para comparar
+qte_exemplos_teste = config['qte_exemplos_teste']  # mesmo tamanho do treino para comparar
 qte_neuronios = qte_itens_testar
 printar = config['printar']
 desloc_fun = config['desloc_fun']
