@@ -11,8 +11,10 @@ import copy
 
 qte_entradas = 784 # 28x28 = 784
 pesos_iniciais = []
-for i in range(qte_entradas):
-    pesos_iniciais.append(0)
+
+pesos_iniciais = gera_pesos_aleatorios("girafa", qte_entradas)
+# for i in range(qte_entradas):
+#     pesos_iniciais.append(0)
 
 config = carregar_config_yaml('config.yaml')
 bias_inicial = config['bias_inicial']
@@ -104,8 +106,12 @@ print("-------------------------------------------------------------------------
 
 
 
-plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca)
-plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca)
+plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca, "Treino - Porcentagem de erros por época")
+plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca, "Teste - Porcentagem de erros por época")
+
+teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, 10)
+plotar_curva_porc_de_erros(teste_media_movel_lista_porc_erros_epoca, "Teste - Média Móvel janela 10: porcentagem de erros por época")
+
 
 # salva os parâmetros com o mínimo de erros no teste:
 for neuronio in melhores_parametros_teste_neuronios:

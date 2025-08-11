@@ -72,3 +72,14 @@ def cria_lista_de_exemplos_de_numeros_com_label_shuffled(lista_de_lista_caminho_
     random.shuffle(lista_exemplos_numeros)
     return lista_exemplos_numeros
 
+
+def gera_pesos_aleatorios(seed, size, low=-1, high=1):
+  random.seed(seed)
+  return [random.uniform(low, high) for _ in range(size)]
+
+# seed_value = "balacobaco"
+# vector_size = 10
+# weights = generate_random_weights(seed_value, vector_size)
+
+# print(f"Vetor de pesos aleatórios com a seed {seed_value}:")
+# print(weights)
