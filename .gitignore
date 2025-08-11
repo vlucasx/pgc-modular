@@ -170,7 +170,7 @@ cython_debug/
 *.png
 *.rar
 zoutros_codigos/
-teste.py
+teste*.py
 resultados_treino/
 resultados_treino_pytorch/
 hiperparametros/
