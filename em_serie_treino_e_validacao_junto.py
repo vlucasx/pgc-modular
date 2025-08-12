@@ -1,6 +1,6 @@
 from manipula_arquivos.importa_config import *
 from auxiliar.auxiliar import *
-import copy
+import pandas as pd
 
 qte_entradas = 784 # 28x28 = 784
 pesos_iniciais = []
@@ -9,23 +9,47 @@ pesos_iniciais = []
 for i in range(qte_entradas):
     pesos_iniciais.append(0)
 
-config = carregar_config_yaml('config.yaml')
-bias_inicial = config['bias_inicial']
-limiar_inicial = config['limiar_inicial']
-tx = config['tx']
-velocidade = config['velocidade']
-max_rodadas = config['max_rodadas']
-printar = config['printar']
-desloc_fun = config['desloc_fun']
-tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
-qte_itens_treinar_ou_testar = config['qte_itens_treinar']
-qte_exemplos_treino = config['qte_exemplos_treino'] # até 5000
-qte_exemplos_teste = config['qte_exemplos_teste']
-plotar = config['plotar']
-caminho_windows = config['caminho_arquivos_windows']
-caminho_linux = config['caminho_arquivos_linux']
+
+# Lê todas as configs do CSV
+df = pd.read_csv("configs.csv")
+
+# Itera por cada treino (uma linha do CSV)
+for i, row in df.iterrows():
+    treino_id = i + 1
+
+    # Extrair parâmetros
+    bias_inicial = row['bias_inicial']
+    limiar_inicial = row['limiar_inicial']
+    tx = row['tx']
+    velocidade = row['velocidade']
+    max_rodadas = int(row['max_rodadas'])
+    printar = bool(row['printar'])
+    desloc_fun = row['desloc_fun']
+    tipo_fun = row['tipo_fun']  # sigmoide, degrau, identidade
+    qte_itens_treinar_ou_testar = int(row['qte_itens_treinar_ou_testar'])
+    qte_exemplos_treino = int(row['qte_exemplos_treino'])
+    qte_exemplos_teste = int(row['qte_exemplos_teste'])
+    plotar = bool(row['plotar'])
+    caminho_windows = row['caminho_windows']
+    caminho_linux = row['caminho_linux']
+
+    # Linha compacta de status (também útil para nome de arquivo depois)
+    status_str = (
+        f"Treino{i+1}_"
+        f"EPC{max_rodadas}"
+        f"_QTR{qte_exemplos_treino}"
+        f"_QTE{qte_exemplos_teste}"
+        f"_DF{desloc_fun}"
+        f"_TX{tx}"
+        f"_VEL{velocidade}"
+    )
+
+    # Print informativo antes de começar
+    print(f"\n[{status_str}] Iniciando treino {treino_id}: "
+          f"{max_rodadas} epocas, "
+          f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
+          f"desloc={desloc_fun}, tx={tx}, vel={velocidade}")
 
 
 
-
-treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
