@@ -6,7 +6,7 @@ from perceptron_mk1.converte_imagem import *
 from perceptron_mk1.manipula_arquivos_mk1 import *
 from manipula_arquivos.importa_config import *
 
-from aux_temporario import *
+from auxiliar.auxiliar import *
 import copy
 
 qte_entradas = 784 # 28x28 = 784
