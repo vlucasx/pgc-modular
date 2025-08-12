@@ -22,7 +22,7 @@ def salvar_resultado_completo_csv(
     velocidade,
     erro_minimo_treino,
     melhor_epoca_treino,
-    erro_teste_na_epoca,
+    erro_teste_na_epoca_do_erro_min_treino,
     erro_minimo_teste,
     melhor_epoca_teste,
     erro_treino_na_epoca
@@ -44,15 +44,25 @@ def salvar_resultado_completo_csv(
     # Cabeçalho das colunas
     cabecalho = [
         "nome_treino",
-        "err_min_train", "ep_min_train", "err_test_at_train_min",
-        "err_min_test", "ep_min_test", "err_train_at_test_min"
+        "erro_minimo_treino", "melhor_epoca_treino", "erro_teste_na_epoca_do_erro_min_treino",
+        "erro_minimo_teste", "melhor_epoca_teste", "erro_treino_na_epoca"
     ]
 
-    # Dados da linha
+    # Função auxiliar para formatar números com vírgula decimal
+    def formata_numero(n):
+        if isinstance(n, float):
+            return str(n).replace('.', ',')
+        return str(n)
+
+    # Dados da linha (com vírgulas nos decimais)
     dados = [
         nome_treino,
-        erro_minimo_treino, melhor_epoca_treino, erro_teste_na_epoca,
-        erro_minimo_teste, melhor_epoca_teste, erro_treino_na_epoca
+        formata_numero(erro_minimo_treino),
+        formata_numero(melhor_epoca_treino),
+        formata_numero(erro_teste_na_epoca_do_erro_min_treino),
+        formata_numero(erro_minimo_teste),
+        formata_numero(melhor_epoca_teste),
+        formata_numero(erro_treino_na_epoca)
     ]
 
     # Salva (append no arquivo)
@@ -66,11 +76,12 @@ def salvar_resultado_completo_csv(
     # Print enxuto para o console
     print(
         f"{nome_treino}: "
-        f"TRAIN[min_err={erro_minimo_treino}%@ep{melhor_epoca_treino} | "
-        f"test@train_min={erro_teste_na_epoca}%] || "
-        f"TEST[min_err={erro_minimo_teste}%@ep{melhor_epoca_teste} | "
-        f"train@test_min={erro_treino_na_epoca}%]"
+        f"TRAIN[min_err={formata_numero(erro_minimo_treino)}%@ep{melhor_epoca_treino} | "
+        f"test@train_min={formata_numero(erro_teste_na_epoca_do_erro_min_treino)}%] || "
+        f"TEST[min_err={formata_numero(erro_minimo_teste)}%@ep{melhor_epoca_teste} | "
+        f"train@test_min={formata_numero(erro_treino_na_epoca)}%]"
     )
+
 
 
 def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, lista_ex_numeros_labeled_shuffled, neuronios, lista_erros_por_tipo_numero_por_epoca_inicial, lista_erros_numero_epoca, lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun):
