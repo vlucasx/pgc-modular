@@ -202,8 +202,10 @@ def treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,
 
     plota_curva_erros_uma_ou_duas_listas(treino_lista_porc_erros_epoca,teste_lista_porc_erros_epoca,"Treino e Teste - Porcentagem de erros por época",salvar=True,caminho_arquivo=f"novo_resultados_treino/graficos/{nome_arquivo}.png")
     janela = 10
+    treino_media_movel_lista_porc_erros_epoca = media_movel(treino_lista_porc_erros_epoca, janela)
     teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, janela)
-    plota_curva_erros_uma_ou_duas_listas(teste_media_movel_lista_porc_erros_epoca, titulo=f"Média Móvel janela {janela}: porcentagem de erros por época",salvar=True,caminho_arquivo=f"novo_resultados_treino/media_movel/{nome_arquivo}_media_mvl.png")
+
+    plota_curva_erros_uma_ou_duas_listas(treino_media_movel_lista_porc_erros_epoca,teste_media_movel_lista_porc_erros_epoca, titulo=f"Média Móvel janela {janela}: porcentagem de erros por época - treino e teste",salvar=True,caminho_arquivo=f"novo_resultados_treino/media_movel/{nome_arquivo}_media_mvl.png")
 
 
     # salva os parâmetros com o mínimo de erros no teste:
