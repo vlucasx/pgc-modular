@@ -105,12 +105,11 @@ print('erro do treino na época de erro mínimo de teste global:', str(erro_trei
 print("---------------------------------------------------------------------------------------------------------------------")
 
 
-
-plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca, "Treino - Porcentagem de erros por época")
-plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca, "Teste - Porcentagem de erros por época")
-
-teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, 10)
-plotar_curva_porc_de_erros(teste_media_movel_lista_porc_erros_epoca, "Teste - Média Móvel janela 10: porcentagem de erros por época")
+plota_curva_erros_uma_ou_duas_listas(treino_lista_porc_erros_epoca, titulo=f"Treino - Porcentagem de erros por época",salvar=False,caminho_arquivo=None)
+plota_curva_erros_uma_ou_duas_listas(teste_lista_porc_erros_epoca, titulo=f"Treino - Porcentagem de erros por época",salvar=False,caminho_arquivo=None)
+janela = 10
+teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, janela)
+plota_curva_erros_uma_ou_duas_listas(teste_media_movel_lista_porc_erros_epoca, titulo=f"Média Móvel janela {janela}: porcentagem de erros por época",salvar=False,caminho_arquivo=None)
 
 
 # salva os parâmetros com o mínimo de erros no teste:
