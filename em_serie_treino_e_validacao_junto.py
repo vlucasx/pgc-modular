@@ -34,8 +34,8 @@ for i, row in df.iterrows():
     caminho_linux = row['caminho_linux']
 
     # Linha compacta de status (também útil para nome de arquivo depois)
-    status_str = (
-        f"Treino{i+1}_"
+    nome_arquivo = (
+        f"treino{i+1}_"
         f"EPC{max_rodadas}"
         f"_QTR{qte_exemplos_treino}"
         f"_QTE{qte_exemplos_teste}"
@@ -45,11 +45,11 @@ for i, row in df.iterrows():
     )
 
     # Print informativo antes de começar
-    print(f"\n[{status_str}] Iniciando treino {treino_id}: "
+    print(f"\n[{nome_arquivo}] Iniciando treino {treino_id}: "
           f"{max_rodadas} epocas, "
           f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
           f"desloc={desloc_fun}, tx={tx}, vel={velocidade}")
 
 
 
-    treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
