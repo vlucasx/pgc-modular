@@ -49,7 +49,7 @@ def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epo
     return lista_porc_erros_epoca
 
 
-def treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
+def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
 
     so = detectar_sistema_operacional()
     caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
@@ -124,12 +124,10 @@ def treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,veloci
     print("---------------------------------------------------------------------------------------------------------------------")
 
 
-
-    plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca, "Treino - Porcentagem de erros por época")
-    plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca, "Teste - Porcentagem de erros por época")
-
-    teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, 10)
-    plotar_curva_porc_de_erros(teste_media_movel_lista_porc_erros_epoca, "Teste - Média Móvel janela 10: porcentagem de erros por época")
+    plota_curva_erros_uma_ou_duas_listas(treino_lista_porc_erros_epoca,teste_lista_porc_erros_epoca,"Treino e Teste - Porcentagem de erros por época",salvar=True,caminho_arquivo=f"novo_resultados_treino/graficos/{nome_arquivo}.png")
+    janela = 10
+    teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, janela)
+    plota_curva_erros_uma_ou_duas_listas(teste_media_movel_lista_porc_erros_epoca, titulo=f"Média Móvel janela {janela}: porcentagem de erros por época",salvar=True,caminho_arquivo=f"novo_resultados_treino/media_movel/{nome_arquivo}_media_mvl.png")
 
 
     # salva os parâmetros com o mínimo de erros no teste:
