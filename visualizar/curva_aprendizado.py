@@ -1,16 +1,52 @@
 import matplotlib.pyplot as plt
+import os
 
-def plotar_curva_porc_de_erros(porc_erros_por_rodada,titulo):
-    # Criando os valores do eixo X com base nas épocas
-    epocas = list(range(1, len(porc_erros_por_rodada) + 1))
+def plotar_curva_erros_duas_listas(
+    treino_porc_erros_por_rodada,
+    teste_porc_erros_por_rodada,
+    titulo,
+    salvar=False,
+    caminho_arquivo=None
+):
+    # Criando eixo X (épocas)
+    epocas = list(range(1, len(treino_porc_erros_por_rodada) + 1))
 
-    # Plotando o gráfico
-    plt.plot(epocas, porc_erros_por_rodada, marker='')
-    plt.xlabel('Épocas')
-    plt.ylabel("Porcentagem de Erros")
-    plt.title(titulo)
-    plt.grid(True)
-    plt.show()
+    # Criar figura e eixo
+    fig, ax = plt.subplots()
+
+    # Plotando treino
+    ax.plot(epocas, treino_porc_erros_por_rodada, label='Treino', color='blue')
+    # Plotando teste
+    ax.plot(epocas, teste_porc_erros_por_rodada, label='Teste', color='orange')
+
+    # Configurações do gráfico
+    ax.set_xlabel('Épocas')
+    ax.set_ylabel("Porcentagem de Erros")
+    ax.set_title(titulo)
+    ax.grid(True)
+    ax.legend()
+
+    if salvar:
+        if not caminho_arquivo:
+            raise ValueError("Você precisa fornecer o caminho_arquivo para salvar o gráfico.")
+        
+        os.makedirs(os.path.dirname(caminho_arquivo), exist_ok=True)
+        fig.savefig(caminho_arquivo, dpi=300, bbox_inches='tight')
+        plt.close(fig)  # Fecha a figura para evitar sobreposição em plots futuros
+    else:
+        plt.show()
+
+
+
+# plotar_curva_erros_duas_listas(
+#     treino_porc_erros_por_rodada=[10, 8, 6, 5, 3],
+#     teste_porc_erros_por_rodada=[12, 10, 7, 6, 4],
+#     titulo="Erro por época",
+#     salvar=True,
+#     caminho_arquivo="resultados/erros_treino_teste.png"
+# )
+
+
 
 def media_movel(dados, janela):
     if not dados:
