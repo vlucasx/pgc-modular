@@ -1,7 +1,14 @@
 from executa_neuronio.rodar_neuronio import *
+from perceptron_mk1.funcoes_multiplos_neuronios.cria_e_manipula_neuronios import *
+from manipula_arquivos.salva_arquivo import *
+from funcoes_gerais.executa_rede import *
+from perceptron_mk1.converte_imagem import *
+from perceptron_mk1.manipula_arquivos_mk1 import *
+import copy
+from manipula_arquivos.importa_config import *
 
 
-def treina_ou_testa_rede( treino_ou_teste, atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, lista_ex_numeros_labeled_shuffled, neuronios, lista_erros_por_tipo_numero_por_epoca_inicial, lista_erros_numero_epoca, lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun):
+def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, lista_ex_numeros_labeled_shuffled, neuronios, lista_erros_por_tipo_numero_por_epoca_inicial, lista_erros_numero_epoca, lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun):
 
     if treino_ou_teste == 'treino':
         atualiza_variaveis = True
@@ -40,3 +47,98 @@ def treina_ou_testa_rede( treino_ou_teste, atualiza_parametros_ultima_rodada, ep
     print("")
     lista_porc_erros_epoca.append(porc_erros_epoca)
     return lista_porc_erros_epoca
+
+
+def treina_testa_gera_relat(pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
+
+    so = detectar_sistema_operacional()
+    caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
+    qte_neuronios = qte_itens_treinar_ou_testar
+    neuronios = cria_neuronios(qte_neuronios)
+    neuronios = inicia_neuronios(neuronios, limiar_inicial, pesos_iniciais, bias_inicial)
+
+
+    # variáves de treino
+    treino_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos_treino, 'treino', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+    treino_lista_ex_numeros_labeled_shuffled = cria_lista_de_exemplos_de_numeros_com_label_shuffled(treino_lista_de_lista_caminho_exemplos_numeros)
+    treino_lista_erros_numero_epoca = []
+    treino_lista_porc_erros_epoca = []
+    treino_lista_erros_por_tipo_numero_por_epoca_inicial = []
+
+    # variáves de teste
+    teste_lista_de_lista_caminho_exemplos_numeros = cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar_ou_testar, qte_exemplos_teste, 'teste', caminho_arquivos_final) # lista de listas de exemplos de numeros [['0'1,'0'2,'0'3,],['2'1,'2'2,'2'3],['3'1,'3'2,'3'3]...]
+    teste_lista_ex_numeros_labeled_shuffled = cria_lista_de_exemplos_de_numeros_com_label_shuffled(teste_lista_de_lista_caminho_exemplos_numeros)
+    teste_lista_erros_numero_epoca = []
+    teste_lista_porc_erros_epoca = []
+    teste_lista_erros_por_tipo_numero_por_epoca_inicial = []
+
+    melhores_parametros_teste_neuronios = neuronios
+    erro_minimo_teste = 100
+    erro_minimo_treino = 100
+    erro_treino_na_epoca = 100
+    erro_teste_na_epoca = 100
+    melhor_epoca = 0
+
+
+    for i in range(qte_itens_treinar_ou_testar):
+        treino_lista_erros_por_tipo_numero_por_epoca_inicial.append(0)
+        teste_lista_erros_por_tipo_numero_por_epoca_inicial.append(0)
+
+    atualiza_parametros_ultima_rodada = True
+
+    for epoca in range(max_rodadas):
+        treino_lista_porc_erros_epoca = treina_ou_testa_rede('treino', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos_treino, qte_itens_treinar_ou_testar, treino_lista_ex_numeros_labeled_shuffled, neuronios, treino_lista_erros_por_tipo_numero_por_epoca_inicial, treino_lista_erros_numero_epoca, treino_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
+        print('300 ésimo peso do 1o neuronio após treino:', neuronios[0]['pesos'][300])
+
+        teste_lista_porc_erros_epoca = treina_ou_testa_rede('teste', atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos_teste, qte_itens_treinar_ou_testar, teste_lista_ex_numeros_labeled_shuffled, neuronios, teste_lista_erros_por_tipo_numero_por_epoca_inicial, teste_lista_erros_numero_epoca, teste_lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun)
+        print('300 ésimo peso do 1o neuronio após teste:', neuronios[0]['pesos'][300])
+        
+        # pega o valor e a época do erro mínimo do TESTE (é o que vale):
+        if teste_lista_porc_erros_epoca[-1] < erro_minimo_teste: # pega o ultimo item e compara com o erro minimo atual
+            erro_minimo_teste = teste_lista_porc_erros_epoca[-1]
+            erro_treino_na_epoca = treino_lista_porc_erros_epoca[-1]
+            melhores_parametros_teste_neuronios = copy.deepcopy(neuronios)
+            melhor_epoca = epoca
+
+        print('erro minimo teste atual:', str(erro_minimo_teste)+"%", "| melhor época atual:", melhor_epoca)
+        print('erro do treino na época de erro mínimo no teste:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+
+        # pega o valor e a época do erro mínimo do TREINO (para fins informativos):
+        if treino_lista_porc_erros_epoca[-1] < erro_minimo_treino: # pega o ultimo item e compara com o erro minimo atual
+            erro_minimo_treino = treino_lista_porc_erros_epoca[-1]
+            erro_teste_na_epoca = teste_lista_porc_erros_epoca[-1]
+            melhor_epoca_treino = epoca
+
+    # só informativo (treino)
+    print("")
+    print("------------------------------------------")
+    print('erro minimo treino global:', str(erro_minimo_treino)+"%", "| melhor época treino global:", melhor_epoca_treino)
+    print('erro do teste na época de erro mínimo de treino global:', str(erro_teste_na_epoca)+"%", "| elhor época treino global:", str(melhor_epoca_treino))
+    print("------------------------------------------")
+
+    # esse é o que vale: TESTE
+    print("")
+    print('================ É O QUE VALE ======================')
+    print('erro minimo teste global:', str(erro_minimo_teste)+"%", "| melhor época global:", melhor_epoca)
+    print('erro do treino na época de erro mínimo de teste global:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+    print("---------------------------------------------------------------------------------------------------------------------")
+
+
+
+    plotar_curva_porc_de_erros(treino_lista_porc_erros_epoca, "Treino - Porcentagem de erros por época")
+    plotar_curva_porc_de_erros(teste_lista_porc_erros_epoca, "Teste - Porcentagem de erros por época")
+
+    teste_media_movel_lista_porc_erros_epoca = media_movel(teste_lista_porc_erros_epoca, 10)
+    plotar_curva_porc_de_erros(teste_media_movel_lista_porc_erros_epoca, "Teste - Média Móvel janela 10: porcentagem de erros por época")
+
+
+    # salva os parâmetros com o mínimo de erros no teste:
+    for neuronio in melhores_parametros_teste_neuronios:
+        relatorio = ''
+        relatorio = relatorio+'Resultados neuronio '+str(neuronio['numero_neuronio'])+':\n'
+        pesos = ','.join(str(x) for x in neuronio['pesos'].tolist())
+        relatorio = relatorio+'pesos:'+pesos+'\n'
+        relatorio = relatorio+'bias:'+str(neuronio['bias'])+'\n'
+        relatorio = relatorio+'limiar final:'+str(neuronio['limiar'])+'\n'
+        salva_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
+        
