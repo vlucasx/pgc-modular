@@ -8,6 +8,71 @@ import copy
 from manipula_arquivos.importa_config import *
 
 
+import csv
+import os
+
+def salvar_resultado_completo_csv(
+    caminho_arquivo,
+    treino_numero,
+    max_rodadas,
+    qte_exemplos_treino,
+    qte_exemplos_teste,
+    desloc_fun,
+    tx,
+    velocidade,
+    erro_minimo_treino,
+    melhor_epoca_treino,
+    erro_teste_na_epoca,
+    erro_minimo_teste,
+    melhor_epoca_teste,
+    erro_treino_na_epoca
+):
+    # Garante que o diretório existe
+    os.makedirs(os.path.dirname(caminho_arquivo), exist_ok=True)
+
+    # Nome do treino para identificar a linha
+    nome_treino = (
+        f"treino{treino_numero}_"
+        f"EPC{max_rodadas}_"
+        f"QTR{qte_exemplos_treino}_"
+        f"QTE{qte_exemplos_teste}_"
+        f"DF{desloc_fun}_"
+        f"TX{tx}_"
+        f"VEL{velocidade}"
+    )
+
+    # Cabeçalho das colunas
+    cabecalho = [
+        "nome_treino",
+        "err_min_train", "ep_min_train", "err_test_at_train_min",
+        "err_min_test", "ep_min_test", "err_train_at_test_min"
+    ]
+
+    # Dados da linha
+    dados = [
+        nome_treino,
+        erro_minimo_treino, melhor_epoca_treino, erro_teste_na_epoca,
+        erro_minimo_teste, melhor_epoca_teste, erro_treino_na_epoca
+    ]
+
+    # Salva (append no arquivo)
+    arquivo_existe = os.path.isfile(caminho_arquivo)
+    with open(caminho_arquivo, mode="a", newline="") as f:
+        writer = csv.writer(f)
+        if not arquivo_existe:
+            writer.writerow(cabecalho)
+        writer.writerow(dados)
+
+    # Print enxuto para o console
+    print(
+        f"{nome_treino}: "
+        f"TRAIN[min_err={erro_minimo_treino}%@ep{melhor_epoca_treino} | "
+        f"test@train_min={erro_teste_na_epoca}%] || "
+        f"TEST[min_err={erro_minimo_teste}%@ep{melhor_epoca_teste} | "
+        f"train@test_min={erro_treino_na_epoca}%]"
+    )
+
+
 def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epoca, max_rodadas, qte_exemplos, qte_itens_treinar_ou_testar, lista_ex_numeros_labeled_shuffled, neuronios, lista_erros_por_tipo_numero_por_epoca_inicial, lista_erros_numero_epoca, lista_porc_erros_epoca, tx, velocidade, printar, desloc_fun, tipo_fun):
 
     if treino_ou_teste == 'treino':
@@ -49,7 +114,7 @@ def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epo
     return lista_porc_erros_epoca
 
 
-def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
+def treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
 
     so = detectar_sistema_operacional()
     caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
@@ -77,7 +142,7 @@ def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inic
     erro_minimo_treino = 100
     erro_treino_na_epoca = 100
     erro_teste_na_epoca = 100
-    melhor_epoca = 0
+    melhor_epoca_teste = 0
 
 
     for i in range(qte_itens_treinar_ou_testar):
@@ -98,10 +163,10 @@ def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inic
             erro_minimo_teste = teste_lista_porc_erros_epoca[-1]
             erro_treino_na_epoca = treino_lista_porc_erros_epoca[-1]
             melhores_parametros_teste_neuronios = copy.deepcopy(neuronios)
-            melhor_epoca = epoca
+            melhor_epoca_teste = epoca
 
-        print('erro minimo teste atual:', str(erro_minimo_teste)+"%", "| melhor época atual:", melhor_epoca)
-        print('erro do treino na época de erro mínimo no teste:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+        print('erro minimo teste atual:', str(erro_minimo_teste)+"%", "| melhor época atual:", melhor_epoca_teste)
+        print('erro do treino na época de erro mínimo no teste:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca_teste))
 
         # pega o valor e a época do erro mínimo do TREINO (para fins informativos):
         if treino_lista_porc_erros_epoca[-1] < erro_minimo_treino: # pega o ultimo item e compara com o erro minimo atual
@@ -119,8 +184,8 @@ def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inic
     # esse é o que vale: TESTE
     print("")
     print('================ É O QUE VALE ======================')
-    print('erro minimo teste global:', str(erro_minimo_teste)+"%", "| melhor época global:", melhor_epoca)
-    print('erro do treino na época de erro mínimo de teste global:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca))
+    print('erro minimo teste global:', str(erro_minimo_teste)+"%", "| melhor época global:", melhor_epoca_teste)
+    print('erro do treino na época de erro mínimo de teste global:', str(erro_treino_na_epoca)+"%", "| melhor época global:", str(melhor_epoca_teste))
     print("---------------------------------------------------------------------------------------------------------------------")
 
 
@@ -140,3 +205,19 @@ def treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inic
         relatorio = relatorio+'limiar final:'+str(neuronio['limiar'])+'\n'
         salva_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
         
+    
+    salvar_resultado_completo_csv(
+    "novo_resultados_treino/resultados.csv",
+    num_treino,
+    max_rodadas,
+    qte_exemplos_treino,
+    qte_exemplos_teste,
+    desloc_fun,
+    tx,
+    velocidade,
+    erro_minimo_treino,
+    melhor_epoca_treino,
+    erro_teste_na_epoca,
+    erro_minimo_teste,
+    melhor_epoca_teste,
+    erro_treino_na_epoca)

@@ -14,8 +14,8 @@ for i in range(qte_entradas):
 df = pd.read_csv("configs.csv")
 
 # Itera por cada treino (uma linha do CSV)
-for i, row in df.iterrows():
-    treino_id = i + 1
+for num_treino, row in df.iterrows():
+    treino_id = num_treino + 1
 
     # Extrair parâmetros
     bias_inicial = row['bias_inicial']
@@ -35,7 +35,7 @@ for i, row in df.iterrows():
 
     # Linha compacta de status (também útil para nome de arquivo depois)
     nome_arquivo = (
-        f"treino{i+1}_"
+        f"treino{num_treino+1}_"
         f"EPC{max_rodadas}"
         f"_QTR{qte_exemplos_treino}"
         f"_QTE{qte_exemplos_teste}"
@@ -52,4 +52,4 @@ for i, row in df.iterrows():
 
 
 
-    treina_testa_gera_relat(nome_arquivo,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
