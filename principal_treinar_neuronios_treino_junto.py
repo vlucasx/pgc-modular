@@ -21,7 +21,7 @@ printar = config['printar']
 desloc_fun = config['desloc_fun']
 tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
 qte_itens_treinar = config['qte_itens_treinar']
-qte_exemplos = config['qte_exemplos'] # até 5000
+qte_exemplos = config['qte_exemplos_treino'] # até 5000
 total_exemplos = qte_itens_treinar * qte_exemplos
 plotar = config['plotar']
 caminho_windows = config['caminho_arquivos_windows']
@@ -84,7 +84,7 @@ for epoca in range(max_rodadas):
     lista_porc_erros_epoca.append(porc_erros_epoca)
 
 
-plotar_curva_porc_de_erros(lista_porc_erros_epoca)
+plota_curva_erros_uma_ou_duas_listas(lista_porc_erros_epoca, titulo=f"Treino - Porcentagem de erros por época",salvar=False,caminho_arquivo=None)
 
 for neuronio in neuronios:
     relatorio = ''

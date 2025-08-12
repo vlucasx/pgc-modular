@@ -9,7 +9,7 @@ from manipula_arquivos.importa_config import *
 
 config = carregar_config_yaml('config.yaml')
 qte_itens_validar = config['qte_itens_treinar']
-qte_exemplos = config['qte_exemplos']
+qte_exemplos = config['qte_exemplos_teste']
 qte_neuronios = qte_itens_validar
 tipo_fun = config['tipo_fun'] # opções: sigmoide, degrau, identidade
 caminho_windows = config['caminho_arquivos_windows']
