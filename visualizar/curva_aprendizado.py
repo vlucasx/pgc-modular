@@ -1,23 +1,34 @@
 import matplotlib.pyplot as plt
 import os
 
-def plotar_curva_erros_duas_listas(
+def plota_curva_erros_uma_ou_duas_listas(
     treino_porc_erros_por_rodada,
-    teste_porc_erros_por_rodada,
-    titulo,
+    teste_porc_erros_por_rodada=None,
+    titulo="Gráfico de Erros",
     salvar=False,
     caminho_arquivo=None
 ):
-    # Criando eixo X (épocas)
+    """
+    Plota curva(s) de erros.
+    
+    - treino_porc_erros_por_rodada: lista ou array (sempre obrigatório)
+    - teste_porc_erros_por_rodada: lista ou array (opcional)
+    - salvar: se True, salva no caminho_arquivo (obrigatório nesse caso)
+    """
+    # Criando eixo X
     epocas = list(range(1, len(treino_porc_erros_por_rodada) + 1))
 
     # Criar figura e eixo
     fig, ax = plt.subplots()
 
-    # Plotando treino
+    # Sempre plota o treino
     ax.plot(epocas, treino_porc_erros_por_rodada, label='Treino', color='blue')
-    # Plotando teste
-    ax.plot(epocas, teste_porc_erros_por_rodada, label='Teste', color='orange')
+
+    # Plota teste se fornecido
+    if teste_porc_erros_por_rodada is not None:
+        if len(teste_porc_erros_por_rodada) != len(treino_porc_erros_por_rodada):
+            raise ValueError("As listas de treino e teste devem ter o mesmo tamanho.")
+        ax.plot(epocas, teste_porc_erros_por_rodada, label='Teste', color='orange')
 
     # Configurações do gráfico
     ax.set_xlabel('Épocas')
@@ -29,10 +40,9 @@ def plotar_curva_erros_duas_listas(
     if salvar:
         if not caminho_arquivo:
             raise ValueError("Você precisa fornecer o caminho_arquivo para salvar o gráfico.")
-        
         os.makedirs(os.path.dirname(caminho_arquivo), exist_ok=True)
         fig.savefig(caminho_arquivo, dpi=300, bbox_inches='tight')
-        plt.close(fig)  # Fecha a figura para evitar sobreposição em plots futuros
+        plt.close(fig)
     else:
         plt.show()
 
