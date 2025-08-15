@@ -6,9 +6,7 @@ from perceptron_mk1.converte_imagem import *
 from perceptron_mk1.manipula_arquivos_mk1 import *
 import copy
 from manipula_arquivos.importa_config import *
-
-
-import csv
+from manipula_arquivos.salva_arquivo import *
 import os
 
 def salvar_resultado_completo_csv(
@@ -66,12 +64,7 @@ def salvar_resultado_completo_csv(
     ]
 
     # Salva (append no arquivo)
-    arquivo_existe = os.path.isfile(caminho_arquivo)
-    with open(caminho_arquivo, mode="a", newline="") as f:
-        writer = csv.writer(f)
-        if not arquivo_existe:
-            writer.writerow(cabecalho)
-        writer.writerow(dados)
+    escrever_csv_com_lock(caminho_arquivo, cabecalho, dados)
 
     # Print enxuto para o console
     print(
@@ -125,7 +118,7 @@ def treina_ou_testa_rede(treino_ou_teste, atualiza_parametros_ultima_rodada, epo
     return lista_porc_erros_epoca
 
 
-def treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
+def treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux):
 
     so = detectar_sistema_operacional()
     caminho_arquivos_final = escolher_caminho_por_so(so, caminho_windows, caminho_linux)
@@ -209,19 +202,19 @@ def treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,
 
 
     # salva os parâmetros com o mínimo de erros no teste:
-    for neuronio in melhores_parametros_teste_neuronios:
-        relatorio = ''
-        relatorio = relatorio+'Resultados neuronio '+str(neuronio['numero_neuronio'])+':\n'
-        pesos = ','.join(str(x) for x in neuronio['pesos'].tolist())
-        relatorio = relatorio+'pesos:'+pesos+'\n'
-        relatorio = relatorio+'bias:'+str(neuronio['bias'])+'\n'
-        relatorio = relatorio+'limiar final:'+str(neuronio['limiar'])+'\n'
-        salva_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
+    # for neuronio in melhores_parametros_teste_neuronios:
+    #     relatorio = ''
+    #     relatorio = relatorio+'Resultados neuronio '+str(neuronio['numero_neuronio'])+':\n'
+    #     pesos = ','.join(str(x) for x in neuronio['pesos'].tolist())
+    #     relatorio = relatorio+'pesos:'+pesos+'\n'
+    #     relatorio = relatorio+'bias:'+str(neuronio['bias'])+'\n'
+    #     relatorio = relatorio+'limiar final:'+str(neuronio['limiar'])+'\n'
+    #     salva_arquivo("hiperparametros/junto_pesos_bias_limiar_neuronio_"+str(neuronio['numero_neuronio'])+".txt", relatorio)
         
     
     salvar_resultado_completo_csv(
     "novo_resultados_treino/resultados.csv",
-    num_treino,
+    treino_id,
     max_rodadas,
     qte_exemplos_treino,
     qte_exemplos_teste,

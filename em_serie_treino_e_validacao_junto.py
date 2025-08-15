@@ -11,13 +11,22 @@ for i in range(qte_entradas):
 
 
 # Lê todas as configs do CSV
-df = pd.read_csv("configs.csv")
+path_configs_csv = "configs.csv"
+
+df = pd.read_csv(path_configs_csv)
+if "id" not in df.columns:
+    print("inserindo coluna ID pois ainda não existe")
+    df.insert(0, "id", range(1, len(df) + 1))  # insere na posição 0, tornando primeira coluna
+
+# Salva o CSV de volta
+df.to_csv(path_configs_csv, index=False)
 
 # Itera por cada treino (uma linha do CSV)
 for num_treino, row in df.iterrows():
-    treino_id = num_treino + 1
+    treino_id = id
 
     # Extrair parâmetros
+    treino_id = row['id']
     bias_inicial = row['bias_inicial']
     limiar_inicial = row['limiar_inicial']
     tx = row['tx']
@@ -35,7 +44,7 @@ for num_treino, row in df.iterrows():
 
     # Linha compacta de status (também útil para nome de arquivo depois)
     nome_arquivo = (
-        f"treino{num_treino+1}_"
+        f"treino{treino_id}_"
         f"EPC{max_rodadas}"
         f"_QTR{qte_exemplos_treino}"
         f"_QTE{qte_exemplos_teste}"
@@ -52,4 +61,4 @@ for num_treino, row in df.iterrows():
 
 
 
-    treina_testa_gera_relat(nome_arquivo,num_treino,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
