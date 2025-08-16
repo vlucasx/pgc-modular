@@ -8,6 +8,8 @@ import copy
 from manipula_arquivos.importa_config import *
 from manipula_arquivos.salva_arquivo import *
 import os
+import pandas as pd
+
 
 def salvar_resultado_completo_csv(
     caminho_arquivo,
@@ -269,15 +271,26 @@ def encapsula_treino_teste_relat(row):
         f"_VEL{velocidade}"
     )
 
-    # Print informativo antes de começar
-    print(f"Iniciando treino {treino_id}: "
-          f"{max_rodadas} epocas, "
-          f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
-          f"desloc={desloc_fun}, tx={tx}, vel={velocidade} [{nome_arquivo}]")
 
-    erro_minimo_teste = treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
-    print("")
-    print(f"Treino Finalizado {treino_id}: "
-          f"{max_rodadas} epocas, "
-          f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
-          f"desloc={desloc_fun}, tx={tx}, vel={velocidade}, [{nome_arquivo}] erro mínimo teste:",f"{erro_minimo_teste:.2f}"+"%")
+
+    # 2. Verificação em uma única linha
+    df = pd.read_csv("novo_resultados_treino/resultados.csv")
+    valor_encontrado = df["nome_treino"].isin([nome_arquivo]).any()
+
+    # 3. Resultado
+    if valor_encontrado:
+        print(f"{nome_arquivo} já realizado.")
+        
+    else:
+        # Print informativo antes de começar
+        print(f"Iniciando treino {treino_id}: "
+            f"{max_rodadas} epocas, "
+            f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
+            f"desloc={desloc_fun}, tx={tx}, vel={velocidade} [{nome_arquivo}]")
+
+        erro_minimo_teste = treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+        print("")
+        print(f"Treino Finalizado {treino_id}: "
+            f"{max_rodadas} epocas, "
+            f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
+            f"desloc={desloc_fun}, tx={tx}, vel={velocidade}, [{nome_arquivo}] erro mínimo teste:",f"{erro_minimo_teste:.2f}"+"%")
