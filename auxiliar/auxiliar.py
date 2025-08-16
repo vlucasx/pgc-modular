@@ -235,6 +235,8 @@ def treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,l
     melhor_epoca_teste,
     erro_treino_na_epoca)
 
+    return erro_minimo_teste
+
 
 def encapsula_treino_teste_relat(row):
     pesos_iniciais = row["pesos_iniciais"]
@@ -268,9 +270,14 @@ def encapsula_treino_teste_relat(row):
     )
 
     # Print informativo antes de começar
-    print(f"\n[{nome_arquivo}] Iniciando treino {treino_id}: "
+    print(f"Iniciando treino {treino_id}: "
           f"{max_rodadas} epocas, "
           f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
-          f"desloc={desloc_fun}, tx={tx}, vel={velocidade}")
+          f"desloc={desloc_fun}, tx={tx}, vel={velocidade} [{nome_arquivo}]")
 
-    treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    erro_minimo_teste = treina_testa_gera_relat(nome_arquivo,treino_id,pesos_iniciais,bias_inicial,limiar_inicial,tx,velocidade,max_rodadas,printar,desloc_fun,tipo_fun,qte_itens_treinar_ou_testar,qte_exemplos_treino,qte_exemplos_teste,plotar,caminho_windows,caminho_linux)
+    print("")
+    print(f"Treino Finalizado {treino_id}: "
+          f"{max_rodadas} epocas, "
+          f"{qte_exemplos_treino} treino, {qte_exemplos_teste} teste, "
+          f"desloc={desloc_fun}, tx={tx}, vel={velocidade}, [{nome_arquivo}] erro mínimo teste:",f"{erro_minimo_teste:.2f}"+"%")
