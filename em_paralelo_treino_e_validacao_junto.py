@@ -24,7 +24,7 @@ def executar_tarefas_assincronas(argumentos, funcao):
         for resultado_obj in resultados_async:
             resultado = resultado_obj.get()
             resultados_finais.append(resultado)
-            print(f"Resultado obtido: {resultado}\n")
+            # print(f"Resultado obtido: {resultado}\n")
             
     return resultados_finais
 
@@ -66,17 +66,17 @@ def main():
     resultados_paralelos = executar_tarefas_assincronas(argumentos, encapsula_treino_teste_relat)            
     # encapsula_treino_teste_relat(row)
     fim_paralelo = time.time()
-    print(f"Resultados Paralelos: {resultados_paralelos}")
+    # print(f"Resultados Paralelos: {resultados_paralelos}")
     print(f"Tempo total (Paralelo): {fim_paralelo - inicio_paralelo:.2f} segundos")
     
     print("\n" + "-"*40)
     
-    print("\n--- Execução Sequencial (para comparação) ---")
-    inicio_sequencial = time.time()
-    resultados_sequenciais = [encapsula_treino_teste_relat(arg) for arg in argumentos]
-    fim_sequencial = time.time()
-    print(f"Resultados Sequenciais: {resultados_sequenciais}")
-    print(f"Tempo total (Sequencial): {fim_sequencial - inicio_sequencial:.2f} segundos")
+    # print("\n--- Execução Sequencial (para comparação) ---")
+    # inicio_sequencial = time.time()
+    # resultados_sequenciais = [encapsula_treino_teste_relat(arg) for arg in argumentos]
+    # fim_sequencial = time.time()
+    # print(f"Resultados Sequenciais: {resultados_sequenciais}")
+    # print(f"Tempo total (Sequencial): {fim_sequencial - inicio_sequencial:.2f} segundos")
 
 if __name__ == "__main__":
     main()
