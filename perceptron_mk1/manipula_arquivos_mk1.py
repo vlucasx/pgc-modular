@@ -33,14 +33,14 @@ def extrair_parametros_arquivo(caminho_arquivo):
 def cria_lista_de_caminhos_exemplos_de_numeros(qte_itens_treinar, qte_exemplos, treino_ou_teste, caminho_arquivos_final):
     lista_numeros = []
     train_or_test = ''
-    print('treino_ou_teste:', treino_ou_teste)
     if treino_ou_teste == 'treino':
         train_or_test = 'train'
     elif treino_ou_teste == 'teste':
         train_or_test = 'test'
 
+    # print('treino_ou_teste:', treino_ou_teste, '- pegando', qte_exemplos,"exemplos dos números de 0 a",qte_itens_treinar)
     for i in range(qte_itens_treinar):
-        print('pegando', qte_exemplos,"exemplos do número",i)
+        # print('pegando', qte_exemplos,"exemplos do número",i)
         pasta = Path(caminho_arquivos_final+str(train_or_test)+"/"+str(i))
         exemplos_numero = listar_arquivos(pasta, limite=qte_exemplos)
         lista_numeros.append(exemplos_numero)

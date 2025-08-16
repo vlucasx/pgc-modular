@@ -13,7 +13,7 @@ def escrever_csv_com_lock(caminho_arquivo, cabecalho, dados):
     Se o arquivo não existir, escreve o cabeçalho antes da linha.
     """
     with open(caminho_arquivo, "a", newline="") as f:
-        print(f"Tentando pegar o lock em {caminho_arquivo}...")
+        # print(f"Tentando pegar o lock em {caminho_arquivo}...")
         while True:
             try:
                 portalocker.lock(f, portalocker.LOCK_EX | portalocker.LOCK_NB)
@@ -21,7 +21,7 @@ def escrever_csv_com_lock(caminho_arquivo, cabecalho, dados):
             except portalocker.exceptions.LockException:
                 time.sleep(0.1)
 
-        print("Lock adquirido!")
+        # print("Lock adquirido!")
 
         writer = csv.writer(f)
         # Se o arquivo estiver vazio, escreve o cabeçalho
@@ -30,10 +30,10 @@ def escrever_csv_com_lock(caminho_arquivo, cabecalho, dados):
         writer.writerow(dados)
         f.flush()
 
-        print("Linha CSV escrita, liberando lock...")
+        # print("Linha CSV escrita, liberando lock...")
         portalocker.unlock(f)
 
-    print("Feito!")
+    # print("Feito!")
 
 # Exemplo de uso
 # cabecalho = ["nome_treino", "erro_minimo", "melhor_epoca"]

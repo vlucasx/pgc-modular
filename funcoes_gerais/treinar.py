@@ -58,10 +58,10 @@ def treinar(lista_entradas, targets, pesos, bias, tx, limiar, velocidade, max_ro
 
         erros_por_rodada.append(qte_erros)
 
-    if printar == True:  
-        print("pesos: ", pesos)
-        print("bias:", bias)
-        print("rodadas:", rodadas)
+    # if printar == True:  
+    #     print("pesos: ", pesos)
+    #     print("bias:", bias)
+    #     print("rodadas:", rodadas)
      
     porc_erros_por_rodada = []
     for erro_rodada in erros_por_rodada:
@@ -85,9 +85,9 @@ def treinar_1_por_vez(entradas, target, pesos, bias, tx, limiar, velocidade, pri
         bias = bias_fun(bias, tx, erro)
 
 
-    if printar == True:  
-        print("pesos: ", pesos)
-        print("bias:", bias)
+    # if printar == True:  
+    #     print("pesos: ", pesos)
+    #     print("bias:", bias)
      
 
     return pesos, bias, limiar, erro_abs
