@@ -1,14 +1,19 @@
 from resultados.conta_erros import *
 from visualizar.ponto_de_corte import *
 from visualizar.plota_ponto_de_corte import *
+from visualizar.curva_aprendizado import *
 
-def calcular_metricas(lista_entradas_treinamento, lista_entradas_validacao,  targets_treinamento, targets_validacao, pesos_finais,  bias_final, limiar, printar):
+def calcular_metricas(lista_entradas_treinamento, lista_entradas_validacao,  targets_treinamento, targets_validacao, pesos_finais,  bias_final, limiar, printar, tipo_fun, porc_erros_por_rodada, plotar):
     # erros treino:
-    erros_treino = conta_erros(lista_entradas_treinamento, targets_treinamento, pesos_finais,  bias_final, limiar, False)
+    erros_treino = conta_erros(lista_entradas_treinamento, targets_treinamento, pesos_finais,  bias_final, limiar, False, tipo_fun)
     tx_acerto_treino = taxa_acerto(lista_entradas_treinamento, erros_treino)
     # erros validação:
-    erros_validacao = conta_erros(lista_entradas_validacao, targets_validacao, pesos_finais, bias_final, limiar, printar)
+    erros_validacao = conta_erros(lista_entradas_validacao, targets_validacao, pesos_finais, bias_final, limiar, printar, tipo_fun)
     tx_acerto_validacao = taxa_acerto(lista_entradas_validacao, erros_validacao)
+
+    # plot curva de erros:
+    if plotar == True:
+        plotar_curva_porc_de_erros(porc_erros_por_rodada)
 
     # ponto, reta, plano, hiperplano de corte:
     if len(pesos_finais) == 1:

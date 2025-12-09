@@ -164,7 +164,14 @@ cython_debug/
 *.xlsx
 *xls
 *xlsx#
-*.txt
 *.pdf
 *.doc
 *.docx
+*.png
+*.rar
+zoutros_codigos/
+teste*.py
+resultados_treino/
+resultados_treino_pytorch/
+hiperparametros/
+config.yaml

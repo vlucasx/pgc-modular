@@ -1,7 +1,11 @@
 import numpy as np
+import math
 
 def net_fun(entradas, pesos, bias):
     # net = X1W1+X2W2+...+XnWn + b
+    # print('entradas:', entradas)
+    # print('pesos:', pesos)
+    # print('bias:', bias)
     resultado = np.sum(np.array(entradas) * np.array(pesos)) + bias
     return resultado
 
@@ -21,6 +25,30 @@ def funcao_fun(net,limiar):
         output = 1
     else:
         output = 0
+    return output
+
+def funcao_fun_identidade(net, desloc):
+    # f(net) = output = net+desloc
+    output = net + desloc
+    return output
+
+
+def funcao_fun_sigmoide(net, desloc):
+    # t = "temperatura", regula a inclinação da curva
+    # t arbitrário = 0.066
+    # output = 1/(1+e^(-(net-desloc)/t))
+    t = 0.066
+    output = 1 / (1 + math.exp(((-net - desloc) / t)))
+    return output
+
+def escolhe_fun_ativacao(net, limiar, tipo_fun):
+    desloc = limiar
+    if tipo_fun == 'degrau':
+        output = funcao_fun(net, limiar)
+    elif tipo_fun == 'identidade':
+        output = funcao_fun_identidade(net, desloc)
+    elif tipo_fun == 'sigmoide':
+        output = funcao_fun_sigmoide(net, desloc)    
     return output
 
 def erro_fun(target, output):
